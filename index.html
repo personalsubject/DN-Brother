@@ -1,477 +1,456 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>একটি ছোট্ট প্রশ্ন, খাদিজা 💗</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-:root{
-  --pink:#ff77ad;
-  --gold:#ffe1ae;
-  --white:#fff5fa;
-}
-
-body{
-  min-height:100vh;
-  overflow-x:hidden;
-  color:var(--white);
-  font-family:"Noto Sans Bengali",sans-serif;
-  background:
-    radial-gradient(ellipse at 50% 0%,#79244f 0%,transparent 48%),
-    linear-gradient(145deg,#170918,#310d2b 50%,#100919);
-}
-
-#sky,.petals,.sparkles{
-  position:fixed;inset:0;pointer-events:none;
-}
-
-#sky{z-index:0}
-.petals{z-index:2;overflow:hidden}
-.sparkles{z-index:1}
-
-.star{
-  position:absolute;
-  width:2px;height:2px;border-radius:50%;
-  background:white;
-  box-shadow:0 0 8px #ffb4d5;
-  animation:twinkle 2s infinite alternate;
-}
-
-@keyframes twinkle{
-  from{opacity:.2;transform:scale(.7)}
-  to{opacity:1;transform:scale(1.7)}
-}
-
-.wrap{
-  min-height:100vh;
-  display:flex;align-items:center;justify-content:center;
-  padding:24px 15px;
-  position:relative;z-index:3;
-}
-
-.card{
-  width:100%;max-width:490px;
-  padding:30px 23px;
-  border:1px solid #ffb9d65c;
-  border-radius:30px;
-  background:linear-gradient(145deg,#ffffff13,#ffffff06);
-  backdrop-filter:blur(16px);
-  box-shadow:0 0 55px #ff368c19,inset 0 0 30px #ffffff05;
-  text-align:center;
-  animation:cardIn 1.2s ease both;
-}
-
-@keyframes cardIn{
-  from{opacity:0;transform:translateY(35px) scale(.95)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-
-.eyebrow{
-  color:var(--gold);
-  font-size:12px;letter-spacing:3px;
-  margin-bottom:20px;
-}
-
-.big-heart{
-  font-size:65px;display:inline-block;
-  filter:drop-shadow(0 0 20px #ff438e);
-  animation:heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat{
-  0%,100%{transform:scale(1)}
-  15%{transform:scale(1.16)}
-  30%{transform:scale(1)}
-  45%{transform:scale(1.1)}
-}
-
-h1{
-  color:#ffe0ee;
-  font-size:clamp(25px,7vw,36px);
-  line-height:1.6;
-  margin:15px 0;
-  text-shadow:0 0 18px #ff5ca5a8;
-}
-
-.name{
-  font-size:clamp(39px,11vw,58px);
-  font-weight:800;
-  color:#ffd4e7;
-  text-shadow:0 0 8px #ffb1d3,0 0 28px #ff388f;
-  animation:nameGlow 2s infinite alternate;
-}
-
-@keyframes nameGlow{
-  from{filter:brightness(.9);transform:scale(.98)}
-  to{filter:brightness(1.2);transform:scale(1.035)}
-}
-
-.line{
-  width:85px;height:2px;margin:20px auto;
-  background:linear-gradient(90deg,transparent,#ffe0ad,transparent);
-}
-
-.message{
-  min-height:95px;
-  font-size:17px;line-height:2;
-  color:#fff0f7;margin:15px 0;
-}
-
-button{
-  font-family:inherit;font-size:15px;
-  border:1px solid #ffffff40;
-  border-radius:50px;padding:13px 21px;
-  margin:7px 4px;cursor:pointer;
-  transition:transform .2s,box-shadow .3s;
-}
-
-button:active{transform:scale(.95)}
-
-.primary{
-  color:#58102f;
-  font-weight:bold;
-  background:linear-gradient(135deg,#ffe5ef,#ff83b7,#ffd8a3);
-  box-shadow:0 5px 25px #ff5b9c3d;
-}
-
-.secondary{
-  color:#ffe3ef;background:#ffffff0b;
-}
-
-button:hover{box-shadow:0 0 24px #ff7ab066}
-
-.hidden{display:none!important}
-
-.note{
-  margin-top:22px;color:#dcb6cb;
-  font-size:12px;line-height:1.9;
-}
-
-.petal{
-  position:absolute;top:-40px;
-  animation:fall linear forwards;
-  filter:drop-shadow(0 0 5px #ff82b4);
-}
-
-@keyframes fall{
-  0%{transform:translateY(-30px) rotate(0deg);opacity:0}
-  10%{opacity:.9}
-  100%{transform:translateY(110vh) rotate(650deg) translateX(70px);opacity:0}
-}
-
-#burst{
-  position:fixed;inset:0;z-index:4;
-  pointer-events:none;
-}
-
-.footer{font-size:11px;color:#c9a4ba;margin-top:24px}
-
-.pulse{
-  animation:pulse 1s infinite alternate;
-}
-@keyframes pulse{to{box-shadow:0 0 35px #ff559c70}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অধ্যাপক আব্দুল মজিদ কলেজ - অফিসিয়াল ওয়েবসাইট</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #004d40;
+            --secondary-color: #00796b;
+            --accent-color: #ffb300;
+        }
+        body {
+            font-family: 'Kalpurush', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+        }
+        .top-bar {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        .header-main {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        .navbar-custom {
+            background-color: var(--secondary-color);
+        }
+        .navbar-custom .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 5px;
+        }
+        .navbar-custom .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+        .hero-banner {
+            background: linear-gradient(rgba(0, 77, 64, 0.7), rgba(0, 77, 64, 0.7)), url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .card-custom {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        .notice-ticker {
+            background: #fff3cd;
+            border-left: 5px solid var(--accent-color);
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 40px 0 20px 0;
+            margin-top: 50px;
+        }
+        .badge-role {
+            font-size: 11px;
+            padding: 4px 8px;
+        }
+    </style>
 </head>
-
 <body>
-<canvas id="sky"></canvas>
-<div class="sparkles" id="sparkles"></div>
-<div class="petals" id="petals"></div>
-<canvas id="burst"></canvas>
 
-<div class="wrap">
-  <main class="card" id="card">
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div><i class="fas fa-phone"></i> +৮৮০ ১৭০০-০০০০০০ | <i class="fas fa-envelope"></i> info@aamc.edu.bd</div>
+            <div>
+                <button class="btn btn-sm btn-outline-light me-1" onclick="switchTab('login')">লগইন</button>
+                <button class="btn btn-sm btn-warning" onclick="switchTab('apply')">অনলাইন ভর্তি</button>
+            </div>
+        </div>
+    </div>
 
-    <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
-    <div class="big-heart">💗</div>
+    <!-- Header -->
+    <div class="header-main">
+        <div class="container d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-university fa-3x text-success me-3"></i>
+                <div>
+                    <h2 class="m-0 fw-bold text-success">অধ্যাপক আব্দুল মজিদ কলেজ</h2>
+                    <small class="text-muted">শিক্ষা, শৃঙ্খলা ও নৈতিকতা | স্থাপিত: ১৯৯৫</small>
+                </div>
+            </div>
+            <div>
+                <span class="badge bg-danger p-2">ইআইআইএন (EIIN): ১২৩৪৫৬</span>
+            </div>
+        </div>
+    </div>
 
-    <section id="intro">
-      <h1>একটু সময় হবে, খাদিজা? 🌷</h1>
-      <div class="line"></div>
-      <p class="message">
-        তোমাকে একটা ছোট্ট কথা বলতে চাই…<br>
-        খুব সুন্দর করে সাজিয়ে রেখেছি। 💌
-      </p>
-      <button class="primary pulse" id="begin">সারপ্রাইজটা খুলে দেখো ✨</button>
-      <p class="note">একটু সময় নিয়ে পড়বে, প্লিজ। ❤️</p>
-    </section>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('home')"><i class="fas fa-home"></i> হোম</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('notices')">নোটিশ বোর্ড</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('teachers')">শিক্ষক পরিচিতি</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('apply')">অনলাইন ভর্তি</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('admin')"><i class="fas fa-user-shield"></i> মডারেটর প্যানেল</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-    <section id="story" class="hidden">
-      <div class="name">খাদিজা</div>
-      <div class="line"></div>
-      <h1 id="storyTitle">একটা ছোট্ট পরিচয়…</h1>
-      <p class="message" id="storyMessage"></p>
-      <button class="primary" id="next">আরও একটু পড়ো 💕</button>
-    </section>
+    <div class="container mt-4">
+        <!-- Notice Ticker -->
+        <div class="notice-ticker d-flex align-items-center">
+            <span class="badge bg-danger me-2">সর্বশেষ:</span>
+            <marquee id="tickerText">এইচএসসি পরীক্ষা ২০২৬-এর ফরম পূরণ সংক্রান্ত বিজ্ঞপ্তি প্রকাশ করা হয়েছে। অনলাইন ভর্তি প্রক্রিয়া চালু রয়েছে।</marquee>
+        </div>
 
-    <section id="proposal" class="hidden">
-      <div class="big-heart">🌹</div>
-      <h1>খাদিজা, তোমাকে একটা কথা জিজ্ঞেস করি?</h1>
-      <p class="message">
-        তোমার সঙ্গে পরিচয়টা অল্প দিনের,<br>
-        তবুও তোমার সঙ্গে আরও কথা বলতে<br>
-        আর তোমাকে আরও ভালোভাবে জানতে ইচ্ছে করে। 💗
-        <br><br>
-        <strong>তুমি কি আমাকে তোমাকে আরও ভালোভাবে জানার সুযোগ দেবে?</strong>
-      </p>
+        <!-- Dynamic Content Sections -->
+        
+        <!-- HOME SECTION -->
+        <div id="section-home" class="tab-content">
+            <div class="hero-banner rounded mb-4">
+                <h1 class="display-4 fw-bold">স্মার্ট শিক্ষার বিশ্বস্ত প্রতিষ্ঠান</h1>
+                <p class="lead">আধুনিক ল্যাব, দক্ষ শিক্ষক ও মনোরম পরিবেশে পড়াশোনার সুযোগ</p>
+                <button class="btn btn-warning btn-lg fw-bold" onclick="switchTab('apply')">এখনই ভর্তি হন</button>
+            </div>
 
-      <button class="primary" id="yes">হ্যাঁ, কথা বলতে পারি 😊</button>
-      <button class="secondary" id="think">আমার একটু সময় দরকার 🌷</button>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card card-custom p-4">
+                        <h4>অধ্যক্ষের বাণী</h4>
+                        <hr>
+                        <p>অধ্যাপক আব্দুল মজিদ কলেজে আপনাকে স্বাগতম। আমাদের লক্ষ্য শিক্ষার্থীদের সুশিক্ষায় শিক্ষিত করে গড়ে তোলা এবং আগামী দিনের নেতৃত্বের জন্য প্রস্তুত করা...</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom p-3 bg-light">
+                        <h5>জরুরি লিংক</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item bg-transparent"><a href="#" onclick="switchTab('notices')">পরীক্ষার রুটিন</a></li>
+                            <li class="list-group-item bg-transparent"><a href="#" onclick="switchTab('apply')">ভর্তির নির্দেশিকা</a></li>
+                            <li class="list-group-item bg-transparent"><a href="#" onclick="switchTab('teachers')">শিক্ষকমণ্ডলী</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-      <p class="note">
-        তোমার উত্তর যাই হোক, আমি সেটাকে সম্মান করব।<br>
-        তোমার ওপর কোনো চাপ নেই। 💖
-      </p>
-    </section>
+        <!-- NOTICES SECTION -->
+        <div id="section-notices" class="tab-content d-none">
+            <h3 class="mb-3"><i class="fas fa-bullhorn text-success"></i> সকল নোটিশ</h3>
+            <div id="noticeList" class="list-group">
+                <!-- Dynamic Notices Will Be Rendered Here -->
+            </div>
+        </div>
 
-    <section id="answer" class="hidden">
-      <div class="big-heart" id="answerEmoji">💖</div>
-      <h1 id="answerTitle">ধন্যবাদ, খাদিজা!</h1>
-      <div class="line"></div>
-      <p class="message" id="answerMessage"></p>
-      <button class="secondary" id="restart">আবার প্রথম থেকে দেখো ✨</button>
-    </section>
+        <!-- TEACHERS SECTION -->
+        <div id="section-teachers" class="tab-content d-none">
+            <h3 class="mb-3"><i class="fas fa-chalkboard-teacher text-success"></i> শিক্ষকমণ্ডলীর তালিকা</h3>
+            <div class="row" id="teacherCards">
+                <!-- Dynamic Teachers Cards -->
+            </div>
+        </div>
 
-    <div class="footer">তোমার জন্য একটি ছোট্ট, আন্তরিক সারপ্রাইজ 💌</div>
-  </main>
-</div>
+        <!-- ADMISSION FORM SECTION -->
+        <div id="section-apply" class="tab-content d-none">
+            <div class="card card-custom p-4 max-w-600 mx-auto" style="max-width: 600px;">
+                <h3 class="text-center text-success mb-3"><i class="fas fa-user-plus"></i> অনলাইন ভর্তি ফরম</h3>
+                <form id="admissionForm">
+                    <div class="mb-3">
+                        <label class="form-label">শিক্ষার্থীর নাম</label>
+                        <input type="text" id="studentName" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">অভিভাবকের মোবাইল নম্বর</label>
+                        <input type="tel" id="studentPhone" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">বিভাগ নির্বাচন করুন</label>
+                        <select id="studentGroup" class="form-select" required>
+                            <option value="">বাছাই করুন</option>
+                            <option value="বিজ্ঞান">বিজ্ঞান</option>
+                            <option value="মানবিক">মানবিক</option>
+                            <option value="ব্যবসায় শিক্ষা">ব্যবসায় শিক্ষা</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">এসএসসি রোল/রেজি:</label>
+                        <input type="text" id="studentSsc" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-bold">আবেদন জমা দিন</button>
+                </form>
+            </div>
+        </div>
 
-<script>
-"use strict";
+        <!-- MODERATOR / ADMIN PANEL SECTION -->
+        <div id="section-admin" class="tab-content d-none">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> এটি মডারেটর ড্যাশবোর্ড। এখান থেকে নোটিশ প্রকাশ/ডিলিট, শিক্ষক যুক্ত/ডিলিট এবং ভর্তি হওয়া ছাত্রদের তালিকা দেখা যাবে।
+            </div>
 
-const $ = id => document.getElementById(id);
+            <ul class="nav nav-pills mb-3" id="adminTab">
+                <li class="nav-item"><button class="nav-link active" onclick="showAdminSub('students')">ভর্তিকৃত ছাত্র তালিকা</button></li>
+                <li class="nav-item"><button class="nav-link" onclick="showAdminSub('add-notice')">নোটিশ ম্যানেজমেন্ট</button></li>
+                <li class="nav-item"><button class="nav-link" onclick="showAdminSub('add-teacher')">শিক্ষক পরিচিতি এড/ডিলিট</button></li>
+            </ul>
 
-const pages = ["intro","story","proposal","answer"];
+            <!-- Students List -->
+            <div id="admin-students" class="admin-sub-tab">
+                <h5>ভর্তি আবেদনকৃতদের তালিকা</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>নাম</th>
+                                <th>মোবাইল</th>
+                                <th>বিভাগ</th>
+                                <th>এসএসসি বিবরণ</th>
+                                <th>তারিখ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
-const messages = [
-  {
-    title:"TikTok-এর সেই পরিচয়… 💫",
-    text:"আমাদের পরিচয় TikTok-এর মাধ্যমে। হয়তো সময়টা খুব বেশি নয়, আর সামনাসামনি দেখাও হয়নি। তবুও তোমার সঙ্গে কথা বলার সুযোগটা আমার কাছে সুন্দর।"
-  },
-  {
-    title:"একটা কথা সত্যি… 🌸",
-    text:"আমি এখনই বলছি না যে তোমাকে ভালোবেসে ফেলেছি। আমি শুধু তোমাকে আরও জানতে চাই, তোমার কথা শুনতে চাই, আর দেখতে চাই আমাদের পরিচয়টা সুন্দর কোনো বন্ধুত্বে পরিণত হতে পারে কি না।"
-  },
-  {
-    title:"তাই আজ এই ছোট্ট প্রশ্ন… 💗",
-    text:"তোমার প্রতি আমার একটা ভালো লাগা তৈরি হচ্ছে। তাই ভাবলাম, মনের কথাটা লুকিয়ে না রেখে তোমাকে সম্মানের সঙ্গে জানাই। তোমার মতামত আমার কাছে গুরুত্বপূর্ণ।"
-  }
-];
+            <!-- Add Notice -->
+            <div id="admin-add-notice" class="admin-sub-tab d-none">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>নতুন নোটিশ দিন</h5>
+                        <form id="noticeForm">
+                            <div class="mb-2">
+                                <input type="text" id="noticeTitle" class="form-control" placeholder="নোটিশের শিরোনাম" required>
+                            </div>
+                            <div class="mb-2">
+                                <textarea id="noticeDesc" class="form-control" rows="3" placeholder="বিস্তারিত..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm">পাবলিশ করুন</button>
+                        </form>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>বর্তমান নোটিশ তালিকা (মুছে ফেলুন)</h5>
+                        <ul class="list-group" id="adminNoticeList"></ul>
+                    </div>
+                </div>
+            </div>
 
-let step = 0;
-let audio = null;
-let musicTimer = null;
-let melodyIndex = 0;
-let musicEnabled = false;
-let typingTimer = null;
+            <!-- Add Teacher -->
+            <div id="admin-add-teacher" class="admin-sub-tab d-none">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>নতুন শিক্ষক যুক্ত করুন</h5>
+                        <form id="teacherForm">
+                            <div class="mb-2">
+                                <input type="text" id="teacherName" class="form-control" placeholder="শিক্ষকের নাম" required>
+                            </div>
+                            <div class="mb-2">
+                                <input type="text" id="teacherDesignation" class="form-control" placeholder="পদবী (যেমন: প্রভাষক, পদার্থবিজ্ঞান)" required>
+                            </div>
+                            <button type="submit" class="btn btn-success btn-sm">যুক্ত করুন</button>
+                        </form>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>বর্তমান শিক্ষক তালিকা (ডিলিট সুবিধা)</h5>
+                        <ul class="list-group" id="adminTeacherList"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-// টেলিগ্রামে নোটিফিকেশন পাঠানোর নতুন ফাংশন
-function sendToTelegram(answerText) {
-  const botToken = "8886160753:AAF7KohpCxo8OWiMIp94uNUg4y6v8wad7iY";
-  const chatId = "8818940901"; // আপনার দেওয়া চ্যাট আইডি
+    </div>
 
-  const message = `💖 খাদিজার উত্তর এসেছে!\nউত্তর: ${answerText}`;
-  const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`;
+    <!-- Footer -->
+    <div class="footer text-center">
+        <div class="container">
+            <p>© ২০২৬ অধ্যাপক আব্দুল মজিদ কলেজ | সর্বস্বত্ব সংরক্ষিত</p>
+            <small class="text-muted">কারিগরি সহযোগিতায়: এআই ডেভেলপমেন্ট টিম</small>
+        </div>
+    </div>
 
-  fetch(url)
-    .then(response => response.json())
-    .catch(error => console.error("Telegram Error:", error));
-}
+    <script>
+        // State Management (Local Database)
+        let notices = [
+            { id: 1, title: 'এইচএসসি পরীক্ষা ২০২৬ সংক্রান্ত বিজ্ঞপ্তি', date: '২০২৬-০২-১০', desc: 'পরীক্ষার ফরম পূরণ আগামী ১২ই ফেব্রুয়ারি থেকে শুরু হবে।' },
+            { id: 2, title: 'নবীন বরণ অনুষ্ঠান', date: '২০২৬-০২-১৫', desc: 'সকল একাদশ শ্রেণির শিক্ষার্থীদের উপস্থিতি বাঞ্ছনীয়।' }
+        ];
 
-function show(id){
-  pages.forEach(page => $(page).classList.toggle("hidden", page !== id));
-}
+        let teachers = [
+            { id: 1, name: 'মোহাম্মদ আলী', designation: 'সহকারী অধ্যাপক, বাংলা' },
+            { id: 2, name: 'রেহেনা পারভীন', designation: 'প্রভাষক, ইংরেজি' }
+        ];
 
-function typeText(element,text,speed=34){
-  clearInterval(typingTimer);
-  element.textContent = "";
-  let i = 0;
-  typingTimer = setInterval(()=>{
-    element.textContent += text.charAt(i++);
-    if(i >= text.length) clearInterval(typingTimer);
-  },speed);
-}
+        let students = [
+            { id: 1, name: 'আব্দুল্লাহ আল আমান', phone: '০১৭০০০-০০০১', group: 'বিজ্ঞান', ssc: '১২৩৪৫৬', date: '২০২৬-০২-১০' }
+        ];
 
-// Web Audio দিয়ে হালকা, নিজস্ব তৈরি সুর
-function initMusic(){
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if(!AudioContextClass) return;
-  if(!audio) audio = new AudioContextClass();
-  audio.resume();
-  musicEnabled = true;
-  if(!musicTimer) musicTimer = setInterval(playMusicPhrase, 2400);
-  playMusicPhrase();
-}
+        // Tab Navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('d-none'));
+            document.getElementById('section-' + tabId).classList.remove('d-none');
+            window.scrollTo(0,0);
+        }
 
-function note(freq,start,duration,volume){
-  if(!audio || !musicEnabled) return;
+        function showAdminSub(subId) {
+            document.querySelectorAll('.admin-sub-tab').forEach(el => el.classList.add('d-none'));
+            document.getElementById('admin-' + subId).classList.remove('d-none');
+        }
 
-  const osc = audio.createOscillator();
-  const gain = audio.createGain();
-  const now = audio.currentTime + start;
+        // Render Functions
+        function renderNotices() {
+            const list = document.getElementById('noticeList');
+            const adminList = document.getElementById('adminNoticeList');
+            list.innerHTML = '';
+            adminList.innerHTML = '';
 
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(freq,now);
+            notices.forEach(n => {
+                list.innerHTML += `
+                    <div class="list-group-item card-custom">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1 text-success">${n.title}</h5>
+                            <small class="text-muted">${n.date}</small>
+                        </div>
+                        <p class="mb-1">${n.desc}</p>
+                    </div>
+                `;
 
-  gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.linearRampToValueAtTime(volume,now+0.08);
-  gain.gain.exponentialRampToValueAtTime(0.0001,now+duration);
+                adminList.innerHTML += `
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        ${n.title}
+                        <button class="btn btn-danger btn-sm" onclick="deleteNotice(${n.id})"><i class="fas fa-trash"></i></button>
+                    </li>
+                `;
+            });
+        }
 
-  osc.connect(gain);
-  gain.connect(audio.destination);
-  osc.start(now);
-  osc.stop(now+duration+0.05);
-}
+        function renderTeachers() {
+            const cards = document.getElementById('teacherCards');
+            const adminList = document.getElementById('adminTeacherList');
+            cards.innerHTML = '';
+            adminList.innerHTML = '';
 
-function playMusicPhrase(){
-  if(!audio || !musicEnabled) return;
+            teachers.forEach(t => {
+                cards.innerHTML += `
+                    <div class="col-md-4">
+                        <div class="card card-custom p-3 text-center">
+                            <i class="fas fa-user-circle fa-4x text-secondary mb-2"></i>
+                            <h5 class="mb-1">${t.name}</h5>
+                            <p class="text-muted small">${t.designation}</p>
+                        </div>
+                    </div>
+                `;
 
-  const melodies = [
-    [523.25,659.25,783.99,659.25,587.33,698.46],
-    [493.88,587.33,659.25,783.99,698.46,587.33],
-    [523.25,659.25,698.46,880,783.99,659.25]
-  ];
+                adminList.innerHTML += `
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        ${t.name} (${t.designation})
+                        <button class="btn btn-danger btn-sm" onclick="deleteTeacher(${t.id})"><i class="fas fa-trash"></i></button>
+                    </li>
+                `;
+            });
+        }
 
-  const phrase = melodies[melodyIndex++ % melodies.length];
+        function renderStudents() {
+            const tbody = document.getElementById('studentTableBody');
+            tbody.innerHTML = '';
+            students.forEach((s, idx) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${s.name}</td>
+                        <td>${s.phone}</td>
+                        <td><span class="badge bg-info">${s.group}</span></td>
+                        <td>${s.ssc}</td>
+                        <td>${s.date}</td>
+                    </tr>
+                `;
+            });
+        }
 
-  phrase.forEach((freq,i)=>{
-    note(freq,i*0.31,0.62,0.045);
-  });
+        // Form Event Handlers
+        document.getElementById('admissionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newStudent = {
+                id: Date.now(),
+                name: document.getElementById('studentName').value,
+                phone: document.getElementById('studentPhone').value,
+                group: document.getElementById('studentGroup').value,
+                ssc: document.getElementById('studentSsc').value,
+                date: new Date().toISOString().split('T')[0]
+            };
+            students.push(newStudent);
+            renderStudents();
+            alert('আপনার ভর্তি আবেদন সফলভাবে জমা নেওয়া হয়েছে!');
+            this.reset();
+            switchTab('admin');
+        });
 
-  note(261.63,0,1.6,0.018);
-  note(329.63,1.05,1.2,0.014);
-}
+        document.getElementById('noticeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newNotice = {
+                id: Date.now(),
+                title: document.getElementById('noticeTitle').value,
+                desc: document.getElementById('noticeDesc').value,
+                date: new Date().toISOString().split('T')[0]
+            };
+            notices.unshift(newNotice);
+            renderNotices();
+            this.reset();
+        });
 
-function petal(){
-  const p = document.createElement("span");
-  p.className = "petal";
-  p.textContent = ["🌸","🌹","💗","✨"][Math.floor(Math.random()*4)];
-  p.style.left = Math.random()*100+"vw";
-  p.style.fontSize = (14+Math.random()*17)+"px";
-  p.style.animationDuration = (7+Math.random()*7)+"s";
-  $("petals").appendChild(p);
-  setTimeout(()=>p.remove(),14500);
-}
+        document.getElementById('teacherForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newTeacher = {
+                id: Date.now(),
+                name: document.getElementById('teacherName').value,
+                designation: document.getElementById('teacherDesignation').value
+            };
+            teachers.push(newTeacher);
+            renderTeachers();
+            this.reset();
+        });
 
-setInterval(petal,700);
+        function deleteNotice(id) {
+            notices = notices.filter(n => n.id !== id);
+            renderNotices();
+        }
 
-// Star field
-for(let i=0;i<65;i++){
-  const s=document.createElement("i");
-  s.className="star";
-  s.style.left=Math.random()*100+"%";
-  s.style.top=Math.random()*100+"%";
-  s.style.animationDelay=Math.random()*3+"s";
-  s.style.animationDuration=(1.2+Math.random()*2.5)+"s";
-  $("sparkles").appendChild(s);
-}
+        function deleteTeacher(id) {
+            teachers = teachers.filter(t => t.id !== id);
+            renderTeachers();
+        }
 
-// Heart-shaped confetti
-const canvas=$("burst");
-const ctx=canvas.getContext("2d");
-let particles=[];
-let frame=null;
-
-function resize(){
-  canvas.width=window.innerWidth;
-  canvas.height=window.innerHeight;
-}
-window.addEventListener("resize",resize);
-resize();
-
-function celebrate(){
-  if(frame) cancelAnimationFrame(frame);
-
-  particles=Array.from({length:95},()=>({
-    x:canvas.width/2+(Math.random()-.5)*100,
-    y:canvas.height/2,
-    vx:(Math.random()-.5)*9,
-    vy:(Math.random()-.5)*10-2,
-    life:80+Math.random()*50,
-    size:3+Math.random()*5,
-    color:["#ff91bd","#ffe4a9","#ffffff","#ff4f9b"][Math.floor(Math.random()*4)]
-  }));
-
-  function draw(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    particles.forEach(p=>{
-      p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.life--;
-      ctx.globalAlpha=Math.max(0,p.life/100);
-      ctx.fillStyle=p.color;
-      ctx.beginPath();
-      ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-      ctx.fill();
-    });
-    ctx.globalAlpha=1;
-    particles=particles.filter(p=>p.life>0);
-
-    if(particles.length) frame=requestAnimationFrame(draw);
-    else {frame=null;ctx.clearRect(0,0,canvas.width,canvas.height);}
-  }
-  draw();
-}
-
-$("begin").addEventListener("click",()=>{
-  initMusic();
-  step=0;
-  show("story");
-  $("storyTitle").textContent=messages[step].title;
-  typeText($("storyMessage"),messages[step].text);
-});
-
-$("next").addEventListener("click",()=>{
-  initMusic();
-  step++;
-
-  if(step<messages.length){
-    $("storyTitle").textContent=messages[step].title;
-    typeText($("storyMessage"),messages[step].text);
-  }else{
-    show("proposal");
-    celebrate();
-  }
-});
-
-$("yes").addEventListener("click",()=>{
-  initMusic();
-
-  // টেলিগ্রামে "হ্যাঁ" উত্তর পাঠানো
-  sendToTelegram("হ্যাঁ, কথা বলতে পারি 😊");
-
-  show("answer");
-  $("answerEmoji").textContent="🌷";
-  $("answerTitle").textContent="ধন্যবাদ, খাদিজা! 💗";
-  typeText($("answerMessage"),
-    "তোমার সঙ্গে আরও কথা বলতে পারব জেনে ভালো লাগছে। চলো, তাড়াহুড়ো না করে ধীরে ধীরে একে অপরকে জানি। সুন্দর একটা পরিচয় তৈরি হোক আমাদের। ✨");
-  celebrate();
-});
-
-$("think").addEventListener("click",()=>{
-
-  // টেলিগ্রামে "সময় দরকার" উত্তর পাঠানো
-  sendToTelegram("আমার একটু সময় দরকার 🌷");
-
-  show("answer");
-  $("answerEmoji").textContent="🌸";
-  $("answerTitle").textContent="একদম ঠিক আছে, খাদিজা";
-  typeText($("answerMessage"),
-    "সময় নিয়ে ভেবো। তোমার সিদ্ধান্তকে আমি সম্মান করি। তোমার ওপর কোনো চাপ নেই। এই ছোট্ট সারপ্রাইজটা দেখার জন্য ধন্যবাদ। 💗");
-});
-
-$("restart").addEventListener("click",()=>{
-  clearInterval(typingTimer);
-  step=0;
-  show("intro");
-});
-
-window.addEventListener("pagehide",()=>{
-  clearInterval(musicTimer);
-  clearInterval(typingTimer);
-  if(frame) cancelAnimationFrame(frame);
-});
-</script>
+        // Initial Initialization
+        renderNotices();
+        renderTeachers();
+        renderStudents();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
