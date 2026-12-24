@@ -1,456 +1,429 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>অধ্যাপক আব্দুল মজিদ কলেজ - অফিসিয়াল ওয়েবসাইট</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #004d40;
-            --secondary-color: #00796b;
-            --accent-color: #ffb300;
-        }
-        body {
-            font-family: 'Kalpurush', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f6f9;
-        }
-        .top-bar {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 8px 0;
-            font-size: 14px;
-        }
-        .header-main {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding: 15px 0;
-        }
-        .navbar-custom {
-            background-color: var(--secondary-color);
-        }
-        .navbar-custom .nav-link {
-            color: white !important;
-            font-weight: 500;
-            margin: 0 5px;
-        }
-        .navbar-custom .nav-link:hover {
-            color: var(--accent-color) !important;
-        }
-        .hero-banner {
-            background: linear-gradient(rgba(0, 77, 64, 0.7), rgba(0, 77, 64, 0.7)), url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            padding: 80px 0;
-            text-align: center;
-        }
-        .card-custom {
-            border: none;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: 0.3s;
-            margin-bottom: 20px;
-        }
-        .card-custom:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-        }
-        .notice-ticker {
-            background: #fff3cd;
-            border-left: 5px solid var(--accent-color);
-            padding: 10px;
-            margin-bottom: 20px;
-        }
-        .footer {
-            background-color: #1a1a1a;
-            color: white;
-            padding: 40px 0 20px 0;
-            margin-top: 50px;
-        }
-        .badge-role {
-            font-size: 11px;
-            padding: 4px 8px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAHID FASHION | Admin Dashboard</title>
+<style>
+:root{--gold:#c49a61;--black:#11151b;--bg:#f4f5f7;--white:#fff;--green:#16a34a;--red:#b93636}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#17191d;font:14px/1.5 Inter,"Noto Sans Bengali",sans-serif}
+header{background:var(--black);color:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{font-weight:900;letter-spacing:2px;font-size:20px}
+.logo span{color:var(--gold)}
+.header-right{display:flex;align-items:center;gap:12px}
+.live-pill{display:inline-flex;align-items:center;gap:6px;background:#1e293b;padding:5px 12px;border-radius:20px;font-size:12px;color:#4ade80}
+.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
+.store-btn{background:var(--gold);color:#111;text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:bold;font-size:13px}
+main{max-width:1280px;margin:auto;padding:24px 5%}
+button{border:0;border-radius:7px;padding:10px 14px;background:var(--gold);color:#111;font-weight:bold;cursor:pointer}
+.dark{background:#1e293b;color:#fff}
+.danger{background:var(--red);color:#fff}
+.light{background:#e5e7eb;color:#111}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button.active{background:var(--black);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--white);padding:18px;border-radius:12px;box-shadow:0 4px 16px #00000008;margin-bottom:14px}
+.stat span{color:#6b7280;font-size:12px;font-weight:600;text-transform:uppercase}
+.stat strong{display:block;font-size:26px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.field{margin:12px 0}
+.field label{display:block;font-weight:bold;margin-bottom:5px;font-size:13px}
+.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:7px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:200px}
+.hidden{display:none!important}
+.muted{font-size:12px;color:#6b7280}
+.table-wrap{overflow:auto;background:#fff;border-radius:12px;box-shadow:0 4px 16px #00000008}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}
+th{background:#f9fafb;color:#4b5563}
+.pill{display:inline-block;background:#f1eadc;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700}
+.pill.ok{background:#dcfce7;color:#166534}
+.pill.warn{background:#fef3c7;color:#92400e}
+.pill.bad{background:#fee2e2;color:#991b1b}
+.product-img{width:56px;height:60px;object-fit:cover;border-radius:7px;float:left;margin-right:12px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.small{padding:6px 10px;font-size:11px}
+.empty{padding:32px;text-align:center;color:#6b7280}
+.toast{position:fixed;bottom:20px;right:20px;background:#111;color:#fff;padding:12px 18px;border-radius:8px;display:none;z-index:300}
+</style>
 </head>
 <body>
 
-    <!-- Top Bar -->
-    <div class="top-bar">
-        <div class="container d-flex justify-content-between align-items-center">
-            <div><i class="fas fa-phone"></i> +৮৮০ ১৭০০-০০০০০০ | <i class="fas fa-envelope"></i> info@aamc.edu.bd</div>
-            <div>
-                <button class="btn btn-sm btn-outline-light me-1" onclick="switchTab('login')">লগইন</button>
-                <button class="btn btn-sm btn-warning" onclick="switchTab('apply')">অনলাইন ভর্তি</button>
-            </div>
-        </div>
+<header>
+  <div class="logo">NAHID <span>FASHION</span> / ADMIN</div>
+  <div class="header-right">
+    <div class="live-pill"><span class="dot"></span> <span id="syncText">Connected to Store</span></div>
+    <a href="index.html" target="_blank" class="store-btn">View Live Store ↗</a>
+  </div>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="card stat"><span>Total Products</span><strong id="totalProducts">0</strong></div>
+    <div class="card stat"><span>Total Stock</span><strong id="totalStock">0</strong></div>
+    <div class="card stat"><span>Pending Orders</span><strong id="pendingOrders">0</strong></div>
+    <div class="card stat"><span>Total Orders</span><strong id="totalOrders">0</strong></div>
+    <div class="card stat"><span>Confirmed Sales</span><strong id="sales">৳0</strong></div>
+  </div>
+
+  <div class="tabs">
+    <button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
+    <button onclick="showTab('products',this)">Products</button>
+    <button onclick="showTab('add',this)">+ Add Product</button>
+    <button onclick="showTab('orders',this)">Orders</button>
+    <button onclick="showTab('customers',this)">Customers</button>
+    <button onclick="showTab('settings',this)">Settings</button>
+  </div>
+
+  <section id="dashboard">
+    <div class="card">
+      <h2>Store Overview</h2>
+      <p class="muted">এখান থেকে যেকোনো প্রোডাক্ট যোগ, স্টক পরিবর্তন বা অর্ডার কনফার্ম করলে কাস্টমার ওয়েবসাইটে সাথে সাথে আপডেট হবে।</p>
+      <button onclick="goTab('add')">+ Add New Product</button>
+      <button class="dark" onclick="goTab('orders')">Manage Orders</button>
     </div>
-
-    <!-- Header -->
-    <div class="header-main">
-        <div class="container d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center">
-                <i class="fas fa-university fa-3x text-success me-3"></i>
-                <div>
-                    <h2 class="m-0 fw-bold text-success">অধ্যাপক আব্দুল মজিদ কলেজ</h2>
-                    <small class="text-muted">শিক্ষা, শৃঙ্খলা ও নৈতিকতা | স্থাপিত: ১৯৯৫</small>
-                </div>
-            </div>
-            <div>
-                <span class="badge bg-danger p-2">ইআইআইএন (EIIN): ১২৩৪৫৬</span>
-            </div>
-        </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Recent Orders</h3>
+        <div id="recentOrders"></div>
+      </div>
+      <div class="card">
+        <h3>Low Stock Alert (≤ 5)</h3>
+        <div id="lowStock"></div>
+      </div>
     </div>
+  </section>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
-        <div class="container">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('home')"><i class="fas fa-home"></i> হোম</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('notices')">নোটিশ বোর্ড</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('teachers')">শিক্ষক পরিচিতি</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('apply')">অনলাইন ভর্তি</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('admin')"><i class="fas fa-user-shield"></i> মডারেটর প্যানেল</a></li>
-                </ul>
-            </div>
+  <section id="products" class="hidden">
+    <h2>Product Inventory</h2>
+    <input id="productSearch" placeholder="Search products..." oninput="renderProducts()" style="width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:15px">
+    <div id="productList" class="grid"></div>
+  </section>
+
+  <section id="add" class="hidden">
+    <div class="card">
+      <h2 id="formHeading">Add New Product</h2>
+      <form id="productForm" onsubmit="saveProduct(event)">
+        <input type="hidden" id="editId">
+        <div class="field"><label>Product Name</label><input id="pName" required placeholder="Example: Premium Cotton Shirt"></div>
+        <div class="row">
+          <div class="field"><label>Category</label>
+            <select id="pCategory">
+              <option>Shirt</option><option>T-Shirt</option><option>Pant</option><option>Jeans</option><option>Panjabi</option><option>Hoodie</option><option>Women</option><option>Accessories</option>
+            </select>
+          </div>
+          <div class="field"><label>Price (৳)</label><input id="pPrice" type="number" min="0" required></div>
+          <div class="field"><label>Stock Quantity</label><input id="pStock" type="number" min="0" required></div>
         </div>
-    </nav>
-
-    <div class="container mt-4">
-        <!-- Notice Ticker -->
-        <div class="notice-ticker d-flex align-items-center">
-            <span class="badge bg-danger me-2">সর্বশেষ:</span>
-            <marquee id="tickerText">এইচএসসি পরীক্ষা ২০২৬-এর ফরম পূরণ সংক্রান্ত বিজ্ঞপ্তি প্রকাশ করা হয়েছে। অনলাইন ভর্তি প্রক্রিয়া চালু রয়েছে।</marquee>
+        <div class="row">
+          <div class="field"><label>Available Sizes (comma separated)</label><input id="pSizes" value="S, M, L, XL, XXL"></div>
+          <div class="field"><label>Product Image URL</label><input id="pImage" type="url" placeholder="https://example.com/image.jpg"></div>
         </div>
-
-        <!-- Dynamic Content Sections -->
-        
-        <!-- HOME SECTION -->
-        <div id="section-home" class="tab-content">
-            <div class="hero-banner rounded mb-4">
-                <h1 class="display-4 fw-bold">স্মার্ট শিক্ষার বিশ্বস্ত প্রতিষ্ঠান</h1>
-                <p class="lead">আধুনিক ল্যাব, দক্ষ শিক্ষক ও মনোরম পরিবেশে পড়াশোনার সুযোগ</p>
-                <button class="btn btn-warning btn-lg fw-bold" onclick="switchTab('apply')">এখনই ভর্তি হন</button>
-            </div>
-
-            <div class="row">
-                <div class="col-md-8">
-                    <div class="card card-custom p-4">
-                        <h4>অধ্যক্ষের বাণী</h4>
-                        <hr>
-                        <p>অধ্যাপক আব্দুল মজিদ কলেজে আপনাকে স্বাগতম। আমাদের লক্ষ্য শিক্ষার্থীদের সুশিক্ষায় শিক্ষিত করে গড়ে তোলা এবং আগামী দিনের নেতৃত্বের জন্য প্রস্তুত করা...</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card card-custom p-3 bg-light">
-                        <h5>জরুরি লিংক</h5>
-                        <ul class="list-group list-group-flush">
-                            <li class="list-group-item bg-transparent"><a href="#" onclick="switchTab('notices')">পরীক্ষার রুটিন</a></li>
-                            <li class="list-group-item bg-transparent"><a href="#" onclick="switchTab('apply')">ভর্তির নির্দেশিকা</a></li>
-                            <li class="list-group-item bg-transparent"><a href="#" onclick="switchTab('teachers')">শিক্ষকমণ্ডলী</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- NOTICES SECTION -->
-        <div id="section-notices" class="tab-content d-none">
-            <h3 class="mb-3"><i class="fas fa-bullhorn text-success"></i> সকল নোটিশ</h3>
-            <div id="noticeList" class="list-group">
-                <!-- Dynamic Notices Will Be Rendered Here -->
-            </div>
-        </div>
-
-        <!-- TEACHERS SECTION -->
-        <div id="section-teachers" class="tab-content d-none">
-            <h3 class="mb-3"><i class="fas fa-chalkboard-teacher text-success"></i> শিক্ষকমণ্ডলীর তালিকা</h3>
-            <div class="row" id="teacherCards">
-                <!-- Dynamic Teachers Cards -->
-            </div>
-        </div>
-
-        <!-- ADMISSION FORM SECTION -->
-        <div id="section-apply" class="tab-content d-none">
-            <div class="card card-custom p-4 max-w-600 mx-auto" style="max-width: 600px;">
-                <h3 class="text-center text-success mb-3"><i class="fas fa-user-plus"></i> অনলাইন ভর্তি ফরম</h3>
-                <form id="admissionForm">
-                    <div class="mb-3">
-                        <label class="form-label">শিক্ষার্থীর নাম</label>
-                        <input type="text" id="studentName" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">অভিভাবকের মোবাইল নম্বর</label>
-                        <input type="tel" id="studentPhone" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">বিভাগ নির্বাচন করুন</label>
-                        <select id="studentGroup" class="form-select" required>
-                            <option value="">বাছাই করুন</option>
-                            <option value="বিজ্ঞান">বিজ্ঞান</option>
-                            <option value="মানবিক">মানবিক</option>
-                            <option value="ব্যবসায় শিক্ষা">ব্যবসায় শিক্ষা</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">এসএসসি রোল/রেজি:</label>
-                        <input type="text" id="studentSsc" class="form-control" required>
-                    </div>
-                    <button type="submit" class="btn btn-success w-100 fw-bold">আবেদন জমা দিন</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- MODERATOR / ADMIN PANEL SECTION -->
-        <div id="section-admin" class="tab-content d-none">
-            <div class="alert alert-info">
-                <i class="fas fa-info-circle"></i> এটি মডারেটর ড্যাশবোর্ড। এখান থেকে নোটিশ প্রকাশ/ডিলিট, শিক্ষক যুক্ত/ডিলিট এবং ভর্তি হওয়া ছাত্রদের তালিকা দেখা যাবে।
-            </div>
-
-            <ul class="nav nav-pills mb-3" id="adminTab">
-                <li class="nav-item"><button class="nav-link active" onclick="showAdminSub('students')">ভর্তিকৃত ছাত্র তালিকা</button></li>
-                <li class="nav-item"><button class="nav-link" onclick="showAdminSub('add-notice')">নোটিশ ম্যানেজমেন্ট</button></li>
-                <li class="nav-item"><button class="nav-link" onclick="showAdminSub('add-teacher')">শিক্ষক পরিচিতি এড/ডিলিট</button></li>
-            </ul>
-
-            <!-- Students List -->
-            <div id="admin-students" class="admin-sub-tab">
-                <h5>ভর্তি আবেদনকৃতদের তালিকা</h5>
-                <div class="table-responsive">
-                    <table class="table table-bordered table-striped">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>#</th>
-                                <th>নাম</th>
-                                <th>মোবাইল</th>
-                                <th>বিভাগ</th>
-                                <th>এসএসসি বিবরণ</th>
-                                <th>তারিখ</th>
-                            </tr>
-                        </thead>
-                        <tbody id="studentTableBody">
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Add Notice -->
-            <div id="admin-add-notice" class="admin-sub-tab d-none">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h5>নতুন নোটিশ দিন</h5>
-                        <form id="noticeForm">
-                            <div class="mb-2">
-                                <input type="text" id="noticeTitle" class="form-control" placeholder="নোটিশের শিরোনাম" required>
-                            </div>
-                            <div class="mb-2">
-                                <textarea id="noticeDesc" class="form-control" rows="3" placeholder="বিস্তারিত..." required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary btn-sm">পাবলিশ করুন</button>
-                        </form>
-                    </div>
-                    <div class="col-md-6">
-                        <h5>বর্তমান নোটিশ তালিকা (মুছে ফেলুন)</h5>
-                        <ul class="list-group" id="adminNoticeList"></ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Add Teacher -->
-            <div id="admin-add-teacher" class="admin-sub-tab d-none">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h5>নতুন শিক্ষক যুক্ত করুন</h5>
-                        <form id="teacherForm">
-                            <div class="mb-2">
-                                <input type="text" id="teacherName" class="form-control" placeholder="শিক্ষকের নাম" required>
-                            </div>
-                            <div class="mb-2">
-                                <input type="text" id="teacherDesignation" class="form-control" placeholder="পদবী (যেমন: প্রভাষক, পদার্থবিজ্ঞান)" required>
-                            </div>
-                            <button type="submit" class="btn btn-success btn-sm">যুক্ত করুন</button>
-                        </form>
-                    </div>
-                    <div class="col-md-6">
-                        <h5>বর্তমান শিক্ষক তালিকা (ডিলিট সুবিধা)</h5>
-                        <ul class="list-group" id="adminTeacherList"></ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+        <div class="field"><label>Product Description</label><textarea id="pDescription" rows="3" placeholder="Write product details..."></textarea></div>
+        <div class="field"><label><input type="checkbox" id="pActive" checked> Active (Visible on Customer Store)</label></div>
+        <button type="submit">Save & Publish to Store</button>
+        <button type="button" class="light" onclick="resetForm()">Clear</button>
+      </form>
     </div>
+  </section>
 
-    <!-- Footer -->
-    <div class="footer text-center">
-        <div class="container">
-            <p>© ২০২৬ অধ্যাপক আব্দুল মজিদ কলেজ | সর্বস্বত্ব সংরক্ষিত</p>
-            <small class="text-muted">কারিগরি সহযোগিতায়: এআই ডেভেলপমেন্ট টিম</small>
-        </div>
+  <section id="orders" class="hidden">
+    <h2>Live Order Management</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Order ID</th><th>Customer</th><th>Product</th>
+          <th>Qty / Size</th><th>Payment</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="orderRows"></tbody>
+      </table>
     </div>
+  </section>
 
-    <script>
-        // State Management (Local Database)
-        let notices = [
-            { id: 1, title: 'এইচএসসি পরীক্ষা ২০২৬ সংক্রান্ত বিজ্ঞপ্তি', date: '২০২৬-০২-১০', desc: 'পরীক্ষার ফরম পূরণ আগামী ১২ই ফেব্রুয়ারি থেকে শুরু হবে।' },
-            { id: 2, title: 'নবীন বরণ অনুষ্ঠান', date: '২০২৬-০২-১৫', desc: 'সকল একাদশ শ্রেণির শিক্ষার্থীদের উপস্থিতি বাঞ্ছনীয়।' }
-        ];
+  <section id="customers" class="hidden">
+    <h2>Customer Records</h2>
+    <div id="customerList" class="grid"></div>
+  </section>
 
-        let teachers = [
-            { id: 1, name: 'মোহাম্মদ আলী', designation: 'সহকারী অধ্যাপক, বাংলা' },
-            { id: 2, name: 'রেহেনা পারভীন', designation: 'প্রভাষক, ইংরেজি' }
-        ];
+  <section id="settings" class="hidden">
+    <div class="card">
+      <h3>Manual Payment Instructions</h3>
+      <div class="field"><label>bKash Personal Number</label><input id="bkash" placeholder="01XXXXXXXXX"></div>
+      <div class="field"><label>Payment Instructions</label><textarea id="paymentInfo" rows="3" placeholder="Customer payment instructions..."></textarea></div>
+      <button onclick="saveSettings()">Save Settings</button>
+    </div>
+    <div class="card">
+      <h3>Data Backup & Restore</h3>
+      <button onclick="exportData()">Download JSON Backup</button>
+      <div class="field"><label>Restore Backup</label><input type="file" id="backupFile" accept=".json,application/json" onchange="importData(event)"></div>
+    </div>
+    <div class="card">
+      <h3>Danger Zone</h3>
+      <button class="danger" onclick="clearAll()">Delete All Store Data</button>
+    </div>
+  </section>
+</main>
 
-        let students = [
-            { id: 1, name: 'আব্দুল্লাহ আল আমান', phone: '০১৭০০০-০০০১', group: 'বিজ্ঞান', ssc: '১২৩৪৫৬', date: '২০২৬-০২-১০' }
-        ];
+<div class="toast" id="toast"></div>
 
-        // Tab Navigation
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('d-none'));
-            document.getElementById('section-' + tabId).classList.remove('d-none');
-            window.scrollTo(0,0);
-        }
+<script>
+const KEY = 'nahid_fashion_v1';
 
-        function showAdminSub(subId) {
-            document.querySelectorAll('.admin-sub-tab').forEach(el => el.classList.add('d-none'));
-            document.getElementById('admin-' + subId).classList.remove('d-none');
-        }
+function db() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || { products: [], orders: [], settings: {} }; }
+  catch (e) { return { products: [], orders: [], settings: {} }; }
+}
+function save(d) {
+  localStorage.setItem(KEY, JSON.stringify(d));
+  renderAll();
+}
+function money(n) { return '৳' + Number(n || 0).toLocaleString('en-US'); }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2800);
+}
 
-        // Render Functions
-        function renderNotices() {
-            const list = document.getElementById('noticeList');
-            const adminList = document.getElementById('adminNoticeList');
-            list.innerHTML = '';
-            adminList.innerHTML = '';
+function showTab(id, button) {
+  document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+}
+function goTab(id) {
+  const buttons = [...document.querySelectorAll('.tabs button')];
+  const index = { dashboard: 0, products: 1, add: 2, orders: 3, customers: 4, settings: 5 }[id];
+  showTab(id, buttons[index]);
+}
+function resetForm() {
+  document.getElementById('productForm').reset();
+  document.getElementById('editId').value = '';
+  document.getElementById('pActive').checked = true;
+  document.getElementById('formHeading').textContent = 'Add New Product';
+}
 
-            notices.forEach(n => {
-                list.innerHTML += `
-                    <div class="list-group-item card-custom">
-                        <div class="d-flex w-100 justify-content-between">
-                            <h5 class="mb-1 text-success">${n.title}</h5>
-                            <small class="text-muted">${n.date}</small>
-                        </div>
-                        <p class="mb-1">${n.desc}</p>
-                    </div>
-                `;
+function saveProduct(e) {
+  e.preventDefault();
+  const d = db();
+  const id = document.getElementById('editId').value;
+  const product = {
+    id: id || 'P' + Date.now(),
+    name: document.getElementById('pName').value.trim(),
+    category: document.getElementById('pCategory').value,
+    price: Number(document.getElementById('pPrice').value),
+    stock: Number(document.getElementById('pStock').value),
+    sizes: document.getElementById('pSizes').value.split(',').map(s => s.trim()).filter(Boolean),
+    image: document.getElementById('pImage').value.trim(),
+    description: document.getElementById('pDescription').value.trim(),
+    active: document.getElementById('pActive').checked
+  };
+  d.products = d.products || [];
+  const index = d.products.findIndex(p => p.id === id);
+  if (index >= 0) d.products[index] = product;
+  else d.products.unshift(product);
+  save(d);
+  resetForm();
+  toast('প্রোডাক্ট সেভ হয়েছে এবং কাস্টমার সাইটে পাবলিশ হয়েছে!');
+  goTab('products');
+}
 
-                adminList.innerHTML += `
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        ${n.title}
-                        <button class="btn btn-danger btn-sm" onclick="deleteNotice(${n.id})"><i class="fas fa-trash"></i></button>
-                    </li>
-                `;
-            });
-        }
+function editProduct(id) {
+  const p = (db().products || []).find(x => x.id === id);
+  if (!p) return;
+  goTab('add');
+  document.getElementById('editId').value = p.id;
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pCategory').value = p.category;
+  document.getElementById('pPrice').value = p.price;
+  document.getElementById('pStock').value = p.stock;
+  document.getElementById('pSizes').value = (p.sizes || []).join(', ');
+  document.getElementById('pImage').value = p.image || '';
+  document.getElementById('pDescription').value = p.description || '';
+  document.getElementById('pActive').checked = p.active !== false;
+  document.getElementById('formHeading').textContent = 'Edit Product';
+}
 
-        function renderTeachers() {
-            const cards = document.getElementById('teacherCards');
-            const adminList = document.getElementById('adminTeacherList');
-            cards.innerHTML = '';
-            adminList.innerHTML = '';
+function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  const d = db();
+  d.products = (d.products || []).filter(p => p.id !== id);
+  save(d);
+  toast('Product deleted.');
+}
 
-            teachers.forEach(t => {
-                cards.innerHTML += `
-                    <div class="col-md-4">
-                        <div class="card card-custom p-3 text-center">
-                            <i class="fas fa-user-circle fa-4x text-secondary mb-2"></i>
-                            <h5 class="mb-1">${t.name}</h5>
-                            <p class="text-muted small">${t.designation}</p>
-                        </div>
-                    </div>
-                `;
+function renderProducts() {
+  const d = db();
+  const q = (document.getElementById('productSearch')?.value || '').toLowerCase();
+  const list = (d.products || []).filter(p => (p.name + ' ' + p.category).toLowerCase().includes(q));
+  document.getElementById('productList').innerHTML = list.length ? list.map(p => `
+    <div class="card">
+      <img class="product-img" src="${esc(p.image || 'https://placehold.co/80')}" onerror="this.src='https://placehold.co/80'">
+      <div>
+        <b>${esc(p.name)}</b> ${p.active === false ? '<span class="pill bad">Hidden</span>' : '<span class="pill ok">Live</span>'}
+        <div class="muted">${esc(p.category)} · ${money(p.price)}</div>
+        <div>Stock: <b>${p.stock}</b></div>
+      </div>
+      <div class="actions" style="clear:both">
+        <button class="small" onclick="editProduct('${esc(p.id)}')">Edit</button>
+        <button class="small danger" onclick="deleteProduct('${esc(p.id)}')">Delete</button>
+      </div>
+    </div>
+  `).join('') : '<div class="empty">No products found.</div>';
+}
 
-                adminList.innerHTML += `
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        ${t.name} (${t.designation})
-                        <button class="btn btn-danger btn-sm" onclick="deleteTeacher(${t.id})"><i class="fas fa-trash"></i></button>
-                    </li>
-                `;
-            });
-        }
+function confirmOrder(id) {
+  const d = db();
+  const o = (d.orders || []).find(x => x.id === id);
+  if (!o || o.status !== 'Pending') return;
+  const p = (d.products || []).find(x => x.id === o.productId);
+  if (!p || p.stock < o.qty) return alert('পর্যাপ্ত স্টক নেই!');
+  p.stock -= o.qty;
+  o.status = 'Confirmed';
+  save(d);
+  toast('অর্ডার কনফার্ম হয়েছে ও স্টক আপডেট হয়েছে!');
+}
 
-        function renderStudents() {
-            const tbody = document.getElementById('studentTableBody');
-            tbody.innerHTML = '';
-            students.forEach((s, idx) => {
-                tbody.innerHTML += `
-                    <tr>
-                        <td>${idx + 1}</td>
-                        <td>${s.name}</td>
-                        <td>${s.phone}</td>
-                        <td><span class="badge bg-info">${s.group}</span></td>
-                        <td>${s.ssc}</td>
-                        <td>${s.date}</td>
-                    </tr>
-                `;
-            });
-        }
+function cancelOrder(id) {
+  const d = db();
+  const o = (d.orders || []).find(x => x.id === id);
+  if (!o || o.status === 'Cancelled') return;
+  if (!confirm('Cancel this order?')) return;
+  if (o.status === 'Confirmed' || o.status === 'Delivered') {
+    const p = (d.products || []).find(x => x.id === o.productId);
+    if (p) p.stock += o.qty;
+  }
+  o.status = 'Cancelled';
+  save(d);
+  toast('Order cancelled.');
+}
 
-        // Form Event Handlers
-        document.getElementById('admissionForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const newStudent = {
-                id: Date.now(),
-                name: document.getElementById('studentName').value,
-                phone: document.getElementById('studentPhone').value,
-                group: document.getElementById('studentGroup').value,
-                ssc: document.getElementById('studentSsc').value,
-                date: new Date().toISOString().split('T')[0]
-            };
-            students.push(newStudent);
-            renderStudents();
-            alert('আপনার ভর্তি আবেদন সফলভাবে জমা নেওয়া হয়েছে!');
-            this.reset();
-            switchTab('admin');
-        });
+function markDelivered(id) {
+  const d = db();
+  const o = (d.orders || []).find(x => x.id === id);
+  if (o && o.status === 'Confirmed') {
+    o.status = 'Delivered';
+    save(d);
+    toast('Marked as delivered.');
+  }
+}
 
-        document.getElementById('noticeForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const newNotice = {
-                id: Date.now(),
-                title: document.getElementById('noticeTitle').value,
-                desc: document.getElementById('noticeDesc').value,
-                date: new Date().toISOString().split('T')[0]
-            };
-            notices.unshift(newNotice);
-            renderNotices();
-            this.reset();
-        });
+function renderOrders() {
+  const d = db();
+  const orders = d.orders || [];
+  document.getElementById('orderRows').innerHTML = orders.length ? orders.map(o => {
+    const badge = o.status === 'Delivered' ? 'ok' : (o.status === 'Cancelled' ? 'bad' : 'warn');
+    return `
+    <tr>
+      <td><b>${esc(o.id)}</b><div class="muted">${new Date(o.created).toLocaleString()}</div></td>
+      <td><b>${esc(o.name)}</b><br>${esc(o.phone)}<br><span class="muted">${esc(o.address)}</span></td>
+      <td>${esc(o.product)}<br>${money(o.price)}</td>
+      <td>${o.qty} pcs<br>Size: ${esc(o.size || 'N/A')}</td>
+      <td>${esc(o.payment)}</td>
+      <td><span class="pill ${badge}">${esc(o.status)}</span></td>
+      <td><div class="actions">
+        ${o.status === 'Pending' ? `<button class="small" onclick="confirmOrder('${esc(o.id)}')">Confirm</button>` : ''}
+        ${o.status === 'Confirmed' ? `<button class="small dark" onclick="markDelivered('${esc(o.id)}')">Delivered</button>` : ''}
+        ${!['Cancelled', 'Delivered'].includes(o.status) ? `<button class="small danger" onclick="cancelOrder('${esc(o.id)}')">Cancel</button>` : ''}
+      </div></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="7" class="empty">No orders yet.</td></tr>';
+}
 
-        document.getElementById('teacherForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const newTeacher = {
-                id: Date.now(),
-                name: document.getElementById('teacherName').value,
-                designation: document.getElementById('teacherDesignation').value
-            };
-            teachers.push(newTeacher);
-            renderTeachers();
-            this.reset();
-        });
+function renderCustomers() {
+  const map = {};
+  (db().orders || []).forEach(o => {
+    const key = o.phone || o.name;
+    if (!map[key]) map[key] = { name: o.name, phone: o.phone, address: o.address, count: 0, total: 0 };
+    map[key].count++;
+    map[key].total += o.price * o.qty;
+  });
+  const list = Object.values(map);
+  document.getElementById('customerList').innerHTML = list.length ? list.map(c => `
+    <div class="card"><h3>${esc(c.name)}</h3>
+    <p>${esc(c.phone)}</p><p class="muted">${esc(c.address)}</p>
+    <p>Orders: <b>${c.count}</b> · Total: <b>${money(c.total)}</b></p></div>
+  `).join('') : '<div class="empty">No customer records yet.</div>';
+}
 
-        function deleteNotice(id) {
-            notices = notices.filter(n => n.id !== id);
-            renderNotices();
-        }
+function renderStats() {
+  const d = db();
+  const products = d.products || [];
+  const orders = d.orders || [];
+  document.getElementById('totalProducts').textContent = products.length;
+  document.getElementById('totalOrders').textContent = orders.length;
+  document.getElementById('pendingOrders').textContent = orders.filter(o => o.status === 'Pending').length;
+  document.getElementById('totalStock').textContent = products.reduce((a, p) => a + Number(p.stock || 0), 0);
+  document.getElementById('sales').textContent = money(orders.filter(o => ['Confirmed', 'Delivered'].includes(o.status)).reduce((a, o) => a + o.price * o.qty, 0));
 
-        function deleteTeacher(id) {
-            teachers = teachers.filter(t => t.id !== id);
-            renderTeachers();
-        }
+  document.getElementById('recentOrders').innerHTML = orders.length ? orders.slice(0, 5).map(o => `
+    <div style="padding:10px 0;border-bottom:1px solid #eee">
+      <b>${esc(o.product)}</b> · ${esc(o.name)} (${money(o.price * o.qty)})
+      <span class="pill" style="float:right">${esc(o.status)}</span>
+    </div>
+  `).join('') : '<div class="muted">No recent orders.</div>';
 
-        // Initial Initialization
-        renderNotices();
-        renderTeachers();
-        renderStudents();
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  const low = products.filter(p => Number(p.stock || 0) <= 5);
+  document.getElementById('lowStock').innerHTML = low.length ? low.map(p => `
+    <div style="padding:8px 0;border-bottom:1px solid #eee">
+      <b>${esc(p.name)}</b> <span style="float:right;color:#dc2626;font-weight:bold">${p.stock} left</span>
+    </div>
+  `).join('') : '<div class="muted">সব প্রোডাক্টে পর্যাপ্ত স্টক আছে।</div>';
+}
+
+function renderSettings() {
+  const s = db().settings || {};
+  document.getElementById('bkash').value = s.bkash || '';
+  document.getElementById('paymentInfo').value = s.paymentInfo || '';
+}
+function saveSettings() {
+  const d = db();
+  d.settings = { bkash: document.getElementById('bkash').value, paymentInfo: document.getElementById('paymentInfo').value };
+  save(d);
+  toast('Settings saved & synced with store.');
+}
+function exportData() {
+  const blob = new Blob([JSON.stringify(db(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'nahid-fashion-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importData(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const d = JSON.parse(reader.result);
+      if (!Array.isArray(d.products) || !Array.isArray(d.orders)) throw Error();
+      save(d); toast('Backup restored!');
+    } catch (err) { alert('Invalid backup file.'); }
+  };
+  reader.readAsText(file);
+}
+function clearAll() {
+  if (!confirm('সব প্রোডাক্ট ও অর্ডার মুছে ফেলবেন?')) return;
+  localStorage.removeItem(KEY);
+  renderAll();
+  toast('All store data cleared.');
+}
+function renderAll() {
+  renderStats(); renderProducts(); renderOrders(); renderCustomers(); renderSettings();
+}
+
+// Live sync when customer places an order in another tab
+window.addEventListener('storage', (e) => {
+  if (e.key === KEY) {
+    renderAll();
+    toast('নতুন অর্ডার বা আপডেট এসেছে!');
+  }
+});
+
+renderAll();
+</script>
 </body>
 </html>
