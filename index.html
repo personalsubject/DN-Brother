@@ -3,427 +3,507 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NAHID FASHION | Admin Dashboard</title>
+<title>NAHID FASHION — Developer Studio</title>
 <style>
-:root{--gold:#c49a61;--black:#11151b;--bg:#f4f5f7;--white:#fff;--green:#16a34a;--red:#b93636}
+:root{--gold:#c49a61;--ink:#0f172a;--bg:#f3f4f7;--card:#fff;--line:#e2e8f0;--muted:#64748b;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#17191d;font:14px/1.5 Inter,"Noto Sans Bengali",sans-serif}
-header{background:var(--black);color:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.logo{font-weight:900;letter-spacing:2px;font-size:20px}
-.logo span{color:var(--gold)}
-.header-right{display:flex;align-items:center;gap:12px}
-.live-pill{display:inline-flex;align-items:center;gap:6px;background:#1e293b;padding:5px 12px;border-radius:20px;font-size:12px;color:#4ade80}
-.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 1.5s infinite}
-@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
-.store-btn{background:var(--gold);color:#111;text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:bold;font-size:13px}
-main{max-width:1280px;margin:auto;padding:24px 5%}
-button{border:0;border-radius:7px;padding:10px 14px;background:var(--gold);color:#111;font-weight:bold;cursor:pointer}
-.dark{background:#1e293b;color:#fff}
-.danger{background:var(--red);color:#fff}
-.light{background:#e5e7eb;color:#111}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.tabs button.active{background:var(--black);color:#fff}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:20px 0}
-.card{background:var(--white);padding:18px;border-radius:12px;box-shadow:0 4px 16px #00000008;margin-bottom:14px}
-.stat span{color:#6b7280;font-size:12px;font-weight:600;text-transform:uppercase}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Noto Sans Bengali",system-ui,sans-serif}
+header{background:#0b0f17;color:#fff;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}
+.hdr-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12px;background:#1e293b;color:#4ade80}
+.pill.warn{color:#fbbf24}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.pill.warn .dot{background:#f59e0b}
+.link-btn{background:var(--gold);color:#0f172a;text-decoration:none;padding:8px 14px;border-radius:8px;font-weight:800;font-size:13px}
+main{max-width:1320px;margin:0 auto;padding:24px 5% 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat small{color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:700}
 .stat strong{display:block;font-size:26px;margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
-.field{margin:12px 0}
-.field label{display:block;font-weight:bold;margin-bottom:5px;font-size:13px}
-.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:7px}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.row>*{flex:1;min-width:200px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:10px 15px;border-radius:9px;font-weight:700;cursor:pointer}
+.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 6px 20px rgba(15,23,42,.04)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.studio{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:start}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px}
+
+.dropzone{border:2px dashed #cbd5e1;border-radius:12px;padding:18px;text-align:center;background:#f8fafc;cursor:pointer;transition:.2s}
+.dropzone:hover,.dropzone.drag{border-color:var(--gold);background:#fffbeb}
+.dropzone input{display:none}
+.preview-box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.preview-box img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#eef2f6}
+.preview-meta{padding:14px}
+
+button{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}
+.gold{background:var(--gold);color:#0f172a}
+.dark{background:var(--ink);color:#fff}
+.danger{background:var(--bad);color:#fff}
+.light{background:#e2e8f0;color:var(--ink)}
+.sm{padding:6px 10px;font-size:12px}
+.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:840px}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:top}
+th{background:#f8fafc;color:var(--muted);font-size:11px;text-transform:uppercase}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#f1f5f9}
+.tag.ok{background:#dcfce7;color:var(--ok)}.tag.warn{background:#fef3c7;color:var(--warn)}.tag.bad{background:#fee2e2;color:var(--bad)}
+.p-thumb{width:54px;height:64px;object-fit:cover;border-radius:8px;float:left;margin-right:12px;background:#eef2f6}
 .hidden{display:none!important}
-.muted{font-size:12px;color:#6b7280}
-.table-wrap{overflow:auto;background:#fff;border-radius:12px;box-shadow:0 4px 16px #00000008}
-table{border-collapse:collapse;width:100%;min-width:820px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}
-th{background:#f9fafb;color:#4b5563}
-.pill{display:inline-block;background:#f1eadc;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700}
-.pill.ok{background:#dcfce7;color:#166534}
-.pill.warn{background:#fef3c7;color:#92400e}
-.pill.bad{background:#fee2e2;color:#991b1b}
-.product-img{width:56px;height:60px;object-fit:cover;border-radius:7px;float:left;margin-right:12px}
-.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.small{padding:6px 10px;font-size:11px}
-.empty{padding:32px;text-align:center;color:#6b7280}
-.toast{position:fixed;bottom:20px;right:20px;background:#111;color:#fff;padding:12px 18px;border-radius:8px;display:none;z-index:300}
+.toast{position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;padding:12px 18px;border-radius:10px;display:none;z-index:300}
+@media(max-width:920px){.studio{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">NAHID <span>FASHION</span> / ADMIN</div>
-  <div class="header-right">
-    <div class="live-pill"><span class="dot"></span> <span id="syncText">Connected to Store</span></div>
-    <a href="index.html" target="_blank" class="store-btn">View Live Store ↗</a>
+  <div class="brand">NAHID <span>FASHION</span> / DEV STUDIO</div>
+  <div class="hdr-right">
+    <div class="pill" id="syncPill"><span class="dot"></span><span id="syncText">Connecting...</span></div>
+    <a href="index.html" target="_blank" class="link-btn">Open Storefront ↗</a>
   </div>
 </header>
 
 <main>
   <div class="stats">
-    <div class="card stat"><span>Total Products</span><strong id="totalProducts">0</strong></div>
-    <div class="card stat"><span>Total Stock</span><strong id="totalStock">0</strong></div>
-    <div class="card stat"><span>Pending Orders</span><strong id="pendingOrders">0</strong></div>
-    <div class="card stat"><span>Total Orders</span><strong id="totalOrders">0</strong></div>
-    <div class="card stat"><span>Confirmed Sales</span><strong id="sales">৳0</strong></div>
+    <div class="stat"><small>Products</small><strong id="sProd">0</strong></div>
+    <div class="stat"><small>Total Stock</small><strong id="sStock">0</strong></div>
+    <div class="stat"><small>Pending Orders</small><strong id="sPending">0</strong></div>
+    <div class="stat"><small>Total Orders</small><strong id="sOrders">0</strong></div>
+    <div class="stat"><small>Confirmed Sales</small><strong id="sSales">৳0</strong></div>
   </div>
 
   <div class="tabs">
-    <button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
-    <button onclick="showTab('products',this)">Products</button>
-    <button onclick="showTab('add',this)">+ Add Product</button>
-    <button onclick="showTab('orders',this)">Orders</button>
-    <button onclick="showTab('customers',this)">Customers</button>
-    <button onclick="showTab('settings',this)">Settings</button>
+    <button class="active" data-tab="overview">Overview</button>
+    <button data-tab="add">+ Add / Edit Product</button>
+    <button data-tab="inventory">Inventory</button>
+    <button data-tab="orders">Orders</button>
+    <button data-tab="customers">Customers</button>
+    <button data-tab="settings">Settings & Backup</button>
   </div>
 
-  <section id="dashboard">
-    <div class="card">
-      <h2>Store Overview</h2>
-      <p class="muted">এখান থেকে যেকোনো প্রোডাক্ট যোগ, স্টক পরিবর্তন বা অর্ডার কনফার্ম করলে কাস্টমার ওয়েবসাইটে সাথে সাথে আপডেট হবে।</p>
-      <button onclick="goTab('add')">+ Add New Product</button>
-      <button class="dark" onclick="goTab('orders')">Manage Orders</button>
-    </div>
+  <section id="overview">
     <div class="grid">
-      <div class="card">
-        <h3>Recent Orders</h3>
-        <div id="recentOrders"></div>
-      </div>
-      <div class="card">
-        <h3>Low Stock Alert (≤ 5)</h3>
-        <div id="lowStock"></div>
-      </div>
+      <div class="card"><h3>Recent Orders</h3><div id="recentOrders"></div></div>
+      <div class="card"><h3>Low Stock (≤ 5)</h3><div id="lowStock"></div></div>
     </div>
-  </section>
-
-  <section id="products" class="hidden">
-    <h2>Product Inventory</h2>
-    <input id="productSearch" placeholder="Search products..." oninput="renderProducts()" style="width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:15px">
-    <div id="productList" class="grid"></div>
   </section>
 
   <section id="add" class="hidden">
-    <div class="card">
-      <h2 id="formHeading">Add New Product</h2>
-      <form id="productForm" onsubmit="saveProduct(event)">
+    <div class="studio">
+      <form class="card" id="prodForm">
+        <h2 id="formTitle" style="margin-top:0">Add New Product</h2>
         <input type="hidden" id="editId">
-        <div class="field"><label>Product Name</label><input id="pName" required placeholder="Example: Premium Cotton Shirt"></div>
+        <div class="field"><label>Product Name</label><input id="pName" required placeholder="e.g. Premium Linen Panjabi"></div>
         <div class="row">
           <div class="field"><label>Category</label>
-            <select id="pCategory">
-              <option>Shirt</option><option>T-Shirt</option><option>Pant</option><option>Jeans</option><option>Panjabi</option><option>Hoodie</option><option>Women</option><option>Accessories</option>
+            <select id="pCat">
+              <option>Shirt</option><option>T-Shirt</option><option>Pant</option><option>Jeans</option>
+              <option>Panjabi</option><option>Hoodie</option><option>Women</option><option>Accessories</option>
             </select>
           </div>
           <div class="field"><label>Price (৳)</label><input id="pPrice" type="number" min="0" required></div>
-          <div class="field"><label>Stock Quantity</label><input id="pStock" type="number" min="0" required></div>
+          <div class="field"><label>Stock</label><input id="pStock" type="number" min="0" required></div>
         </div>
-        <div class="row">
-          <div class="field"><label>Available Sizes (comma separated)</label><input id="pSizes" value="S, M, L, XL, XXL"></div>
-          <div class="field"><label>Product Image URL</label><input id="pImage" type="url" placeholder="https://example.com/image.jpg"></div>
+        <div class="field"><label>Sizes (comma separated)</label><input id="pSizes" value="S, M, L, XL, XXL"></div>
+
+        <div class="field">
+          <label>Direct Photo Upload (Gallery / Camera / Drag & Drop)</label>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="pFile" accept="image/*">
+            <div style="font-weight:800">ছবি সিলেক্ট করুন বা এখানে টেনে আনুন</div>
+            <div style="font-size:12px;color:var(--muted)" id="uploadStatus">Auto-compressed · Uploads to Supabase Storage</div>
+          </label>
         </div>
-        <div class="field"><label>Product Description</label><textarea id="pDescription" rows="3" placeholder="Write product details..."></textarea></div>
-        <div class="field"><label><input type="checkbox" id="pActive" checked> Active (Visible on Customer Store)</label></div>
-        <button type="submit">Save & Publish to Store</button>
-        <button type="button" class="light" onclick="resetForm()">Clear</button>
+        <div class="field"><label>Or Paste Image URL (Optional)</label><input id="pImage" type="url" placeholder="https://..."></div>
+        <div class="field"><label>Description</label><textarea id="pDesc" rows="3" placeholder="Fabric, fit, care instructions..."></textarea></div>
+        <div class="field"><label><input type="checkbox" id="pActive" checked> Published on Customer Store</label></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="gold" id="submitBtn">Save & Publish</button>
+          <button type="button" class="light" id="resetBtn">Reset</button>
+        </div>
       </form>
+
+      <div class="preview-box">
+        <img id="prevImg" src="https://placehold.co/600x750?text=Live+Preview" alt="Preview">
+        <div class="preview-meta">
+          <div style="font-size:11px;color:var(--muted);font-weight:800" id="prevCat">CATEGORY</div>
+          <div style="font-size:18px;font-weight:900" id="prevName">Product Title</div>
+          <div style="font-size:19px;font-weight:900;margin:4px 0" id="prevPrice">৳0</div>
+          <div style="font-size:12px;color:var(--muted)" id="prevStock">Stock: 0</div>
+        </div>
+      </div>
     </div>
   </section>
 
+  <section id="inventory" class="hidden">
+    <div class="field"><input id="searchProd" placeholder="Search inventory..."></div>
+    <div class="grid" id="prodGrid"></div>
+  </section>
+
   <section id="orders" class="hidden">
-    <h2>Live Order Management</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr>
-          <th>Order ID</th><th>Customer</th><th>Product</th>
-          <th>Qty / Size</th><th>Payment</th><th>Status</th><th>Actions</th>
-        </tr></thead>
-        <tbody id="orderRows"></tbody>
+        <thead><tr><th>Order</th><th>Customer</th><th>Product</th><th>Qty/Size</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="orderBody"></tbody>
       </table>
     </div>
   </section>
 
-  <section id="customers" class="hidden">
-    <h2>Customer Records</h2>
-    <div id="customerList" class="grid"></div>
-  </section>
+  <section id="customers" class="hidden"><div class="grid" id="custGrid"></div></section>
 
   <section id="settings" class="hidden">
     <div class="card">
-      <h3>Manual Payment Instructions</h3>
-      <div class="field"><label>bKash Personal Number</label><input id="bkash" placeholder="01XXXXXXXXX"></div>
-      <div class="field"><label>Payment Instructions</label><textarea id="paymentInfo" rows="3" placeholder="Customer payment instructions..."></textarea></div>
-      <button onclick="saveSettings()">Save Settings</button>
+      <h3>Payment Settings</h3>
+      <div class="field"><label>bKash Personal</label><input id="bkash" placeholder="01XXXXXXXXX"></div>
+      <div class="field"><label>Instructions</label><textarea id="payInfo" rows="3"></textarea></div>
+      <button class="gold" id="saveSetBtn">Save Settings</button>
     </div>
     <div class="card">
-      <h3>Data Backup & Restore</h3>
-      <button onclick="exportData()">Download JSON Backup</button>
-      <div class="field"><label>Restore Backup</label><input type="file" id="backupFile" accept=".json,application/json" onchange="importData(event)"></div>
-    </div>
-    <div class="card">
-      <h3>Danger Zone</h3>
-      <button class="danger" onclick="clearAll()">Delete All Store Data</button>
+      <h3>Backup & Reset</h3>
+      <button class="dark" id="exportBtn">Download JSON</button>
+      <div class="field" style="margin-top:12px"><label>Restore JSON</label><input type="file" id="importFile" accept=".json"></div>
+      <button class="danger" id="clearLocalBtn">Clear Local Cache</button>
     </div>
   </section>
 </main>
 
 <div class="toast" id="toast"></div>
 
-<script>
-const KEY = 'nahid_fashion_v1';
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-function db() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || { products: [], orders: [], settings: {} }; }
-  catch (e) { return { products: [], orders: [], settings: {} }; }
-}
-function save(d) {
-  localStorage.setItem(KEY, JSON.stringify(d));
-  renderAll();
-}
-function money(n) { return '৳' + Number(n || 0).toLocaleString('en-US'); }
-function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_LOjPLaq-5rDvrVXB9-CNKQ_DvuWoSgL';
+const BUCKET = 'product-images';
+const LOCAL_KEY = 'nahid_fashion_v1';
+
+const hasCloud = !SUPABASE_URL.includes('YOUR_PROJECT_REF') && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+const sb = hasCloud ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+
+let state = { products: [], orders: [], settings: {} };
+let cloudReady = false;
+let pendingFile = null;
+
+const money = n => '৳' + Number(n || 0).toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const parseSizes = s => Array.isArray(s) ? s : String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+
 function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.style.display = 'block';
-  setTimeout(() => t.style.display = 'none', 2800);
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+function setSync(t, warn = false) {
+  document.getElementById('syncText').textContent = t;
+  document.getElementById('syncPill').classList.toggle('warn', warn);
+}
+function readLocal() {
+  try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || { products: [], orders: [], settings: {} }; }
+  catch { return { products: [], orders: [], settings: {} }; }
+}
+function writeLocal(d) { localStorage.setItem(LOCAL_KEY, JSON.stringify(d)); }
+
+async function loadAll() {
+  if (sb) {
+    try {
+      const [p, o, s] = await Promise.all([
+        sb.from('products').select('*').order('created_at', { ascending: false }),
+        sb.from('orders').select('*').order('created_at', { ascending: false }),
+        sb.from('settings').select('*').eq('id', 1).maybeSingle()
+      ]);
+      if (p.error) throw p.error;
+      if (o.error) throw o.error;
+      state.products = (p.data || []).map(x => ({ ...x, sizes: parseSizes(x.sizes) }));
+      state.orders = (o.data || []).map(x => ({ ...x, productId: x.product_id, created: x.created_at }));
+      state.settings = s.data ? { bkash: s.data.bkash, paymentInfo: s.data.payment_info } : {};
+      cloudReady = true;
+      setSync('Supabase Realtime');
+      return;
+    } catch { cloudReady = false; }
+  }
+  state = readLocal();
+  setSync('Local Fallback', true);
 }
 
-function showTab(id, button) {
+function compressImage(file, maxW = 1000, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Compression failed')), 'image/jpeg', quality);
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+async function uploadProductImage(file) {
+  const blob = await compressImage(file);
+  if (cloudReady && sb) {
+    const path = `items/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+    const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+    if (!error) {
+      const { data } = sb.storage.from(BUCKET).getPublicUrl(path);
+      return data.publicUrl;
+    }
+    toast('Storage bucket পাওয়া যায়নি, লোকাল প্রিভিউ ব্যবহার হচ্ছে।');
+  }
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.readAsDataURL(blob);
+  });
+}
+
+function updatePreview() {
+  document.getElementById('prevName').textContent = document.getElementById('pName').value || 'Product Title';
+  document.getElementById('prevCat').textContent = document.getElementById('pCat').value;
+  document.getElementById('prevPrice').textContent = money(document.getElementById('pPrice').value);
+  document.getElementById('prevStock').textContent = `Stock: ${document.getElementById('pStock').value || 0}`;
+  const url = document.getElementById('pImage').value.trim();
+  if (url) document.getElementById('prevImg').src = url;
+}
+
+function showTab(id) {
   document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden');
-  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-  button.classList.add('active');
-}
-function goTab(id) {
-  const buttons = [...document.querySelectorAll('.tabs button')];
-  const index = { dashboard: 0, products: 1, add: 2, orders: 3, customers: 4, settings: 5 }[id];
-  showTab(id, buttons[index]);
-}
-function resetForm() {
-  document.getElementById('productForm').reset();
-  document.getElementById('editId').value = '';
-  document.getElementById('pActive').checked = true;
-  document.getElementById('formHeading').textContent = 'Add New Product';
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
 }
 
-function saveProduct(e) {
-  e.preventDefault();
-  const d = db();
-  const id = document.getElementById('editId').value;
-  const product = {
-    id: id || 'P' + Date.now(),
-    name: document.getElementById('pName').value.trim(),
-    category: document.getElementById('pCategory').value,
-    price: Number(document.getElementById('pPrice').value),
-    stock: Number(document.getElementById('pStock').value),
-    sizes: document.getElementById('pSizes').value.split(',').map(s => s.trim()).filter(Boolean),
-    image: document.getElementById('pImage').value.trim(),
-    description: document.getElementById('pDescription').value.trim(),
-    active: document.getElementById('pActive').checked
-  };
-  d.products = d.products || [];
-  const index = d.products.findIndex(p => p.id === id);
-  if (index >= 0) d.products[index] = product;
-  else d.products.unshift(product);
-  save(d);
-  resetForm();
-  toast('প্রোডাক্ট সেভ হয়েছে এবং কাস্টমার সাইটে পাবলিশ হয়েছে!');
-  goTab('products');
-}
-
-function editProduct(id) {
-  const p = (db().products || []).find(x => x.id === id);
-  if (!p) return;
-  goTab('add');
-  document.getElementById('editId').value = p.id;
-  document.getElementById('pName').value = p.name;
-  document.getElementById('pCategory').value = p.category;
-  document.getElementById('pPrice').value = p.price;
-  document.getElementById('pStock').value = p.stock;
-  document.getElementById('pSizes').value = (p.sizes || []).join(', ');
-  document.getElementById('pImage').value = p.image || '';
-  document.getElementById('pDescription').value = p.description || '';
-  document.getElementById('pActive').checked = p.active !== false;
-  document.getElementById('formHeading').textContent = 'Edit Product';
-}
-
-function deleteProduct(id) {
-  if (!confirm('Delete this product?')) return;
-  const d = db();
-  d.products = (d.products || []).filter(p => p.id !== id);
-  save(d);
-  toast('Product deleted.');
-}
-
-function renderProducts() {
-  const d = db();
-  const q = (document.getElementById('productSearch')?.value || '').toLowerCase();
-  const list = (d.products || []).filter(p => (p.name + ' ' + p.category).toLowerCase().includes(q));
-  document.getElementById('productList').innerHTML = list.length ? list.map(p => `
-    <div class="card">
-      <img class="product-img" src="${esc(p.image || 'https://placehold.co/80')}" onerror="this.src='https://placehold.co/80'">
-      <div>
-        <b>${esc(p.name)}</b> ${p.active === false ? '<span class="pill bad">Hidden</span>' : '<span class="pill ok">Live</span>'}
-        <div class="muted">${esc(p.category)} · ${money(p.price)}</div>
-        <div>Stock: <b>${p.stock}</b></div>
-      </div>
-      <div class="actions" style="clear:both">
-        <button class="small" onclick="editProduct('${esc(p.id)}')">Edit</button>
-        <button class="small danger" onclick="deleteProduct('${esc(p.id)}')">Delete</button>
-      </div>
-    </div>
-  `).join('') : '<div class="empty">No products found.</div>';
-}
-
-function confirmOrder(id) {
-  const d = db();
-  const o = (d.orders || []).find(x => x.id === id);
-  if (!o || o.status !== 'Pending') return;
-  const p = (d.products || []).find(x => x.id === o.productId);
-  if (!p || p.stock < o.qty) return alert('পর্যাপ্ত স্টক নেই!');
-  p.stock -= o.qty;
-  o.status = 'Confirmed';
-  save(d);
-  toast('অর্ডার কনফার্ম হয়েছে ও স্টক আপডেট হয়েছে!');
-}
-
-function cancelOrder(id) {
-  const d = db();
-  const o = (d.orders || []).find(x => x.id === id);
-  if (!o || o.status === 'Cancelled') return;
-  if (!confirm('Cancel this order?')) return;
-  if (o.status === 'Confirmed' || o.status === 'Delivered') {
-    const p = (d.products || []).find(x => x.id === o.productId);
-    if (p) p.stock += o.qty;
-  }
-  o.status = 'Cancelled';
-  save(d);
-  toast('Order cancelled.');
-}
-
-function markDelivered(id) {
-  const d = db();
-  const o = (d.orders || []).find(x => x.id === id);
-  if (o && o.status === 'Confirmed') {
-    o.status = 'Delivered';
-    save(d);
-    toast('Marked as delivered.');
-  }
-}
-
-function renderOrders() {
-  const d = db();
-  const orders = d.orders || [];
-  document.getElementById('orderRows').innerHTML = orders.length ? orders.map(o => {
-    const badge = o.status === 'Delivered' ? 'ok' : (o.status === 'Cancelled' ? 'bad' : 'warn');
-    return `
-    <tr>
-      <td><b>${esc(o.id)}</b><div class="muted">${new Date(o.created).toLocaleString()}</div></td>
-      <td><b>${esc(o.name)}</b><br>${esc(o.phone)}<br><span class="muted">${esc(o.address)}</span></td>
-      <td>${esc(o.product)}<br>${money(o.price)}</td>
-      <td>${o.qty} pcs<br>Size: ${esc(o.size || 'N/A')}</td>
-      <td>${esc(o.payment)}</td>
-      <td><span class="pill ${badge}">${esc(o.status)}</span></td>
-      <td><div class="actions">
-        ${o.status === 'Pending' ? `<button class="small" onclick="confirmOrder('${esc(o.id)}')">Confirm</button>` : ''}
-        ${o.status === 'Confirmed' ? `<button class="small dark" onclick="markDelivered('${esc(o.id)}')">Delivered</button>` : ''}
-        ${!['Cancelled', 'Delivered'].includes(o.status) ? `<button class="small danger" onclick="cancelOrder('${esc(o.id)}')">Cancel</button>` : ''}
-      </div></td>
-    </tr>`;
-  }).join('') : '<tr><td colspan="7" class="empty">No orders yet.</td></tr>';
-}
-
-function renderCustomers() {
-  const map = {};
-  (db().orders || []).forEach(o => {
-    const key = o.phone || o.name;
-    if (!map[key]) map[key] = { name: o.name, phone: o.phone, address: o.address, count: 0, total: 0 };
-    map[key].count++;
-    map[key].total += o.price * o.qty;
-  });
-  const list = Object.values(map);
-  document.getElementById('customerList').innerHTML = list.length ? list.map(c => `
-    <div class="card"><h3>${esc(c.name)}</h3>
-    <p>${esc(c.phone)}</p><p class="muted">${esc(c.address)}</p>
-    <p>Orders: <b>${c.count}</b> · Total: <b>${money(c.total)}</b></p></div>
-  `).join('') : '<div class="empty">No customer records yet.</div>';
-}
-
-function renderStats() {
-  const d = db();
-  const products = d.products || [];
-  const orders = d.orders || [];
-  document.getElementById('totalProducts').textContent = products.length;
-  document.getElementById('totalOrders').textContent = orders.length;
-  document.getElementById('pendingOrders').textContent = orders.filter(o => o.status === 'Pending').length;
-  document.getElementById('totalStock').textContent = products.reduce((a, p) => a + Number(p.stock || 0), 0);
-  document.getElementById('sales').textContent = money(orders.filter(o => ['Confirmed', 'Delivered'].includes(o.status)).reduce((a, o) => a + o.price * o.qty, 0));
-
-  document.getElementById('recentOrders').innerHTML = orders.length ? orders.slice(0, 5).map(o => `
-    <div style="padding:10px 0;border-bottom:1px solid #eee">
-      <b>${esc(o.product)}</b> · ${esc(o.name)} (${money(o.price * o.qty)})
-      <span class="pill" style="float:right">${esc(o.status)}</span>
-    </div>
-  `).join('') : '<div class="muted">No recent orders.</div>';
-
-  const low = products.filter(p => Number(p.stock || 0) <= 5);
-  document.getElementById('lowStock').innerHTML = low.length ? low.map(p => `
-    <div style="padding:8px 0;border-bottom:1px solid #eee">
-      <b>${esc(p.name)}</b> <span style="float:right;color:#dc2626;font-weight:bold">${p.stock} left</span>
-    </div>
-  `).join('') : '<div class="muted">সব প্রোডাক্টে পর্যাপ্ত স্টক আছে।</div>';
-}
-
-function renderSettings() {
-  const s = db().settings || {};
-  document.getElementById('bkash').value = s.bkash || '';
-  document.getElementById('paymentInfo').value = s.paymentInfo || '';
-}
-function saveSettings() {
-  const d = db();
-  d.settings = { bkash: document.getElementById('bkash').value, paymentInfo: document.getElementById('paymentInfo').value };
-  save(d);
-  toast('Settings saved & synced with store.');
-}
-function exportData() {
-  const blob = new Blob([JSON.stringify(db(), null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'nahid-fashion-backup.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-function importData(e) {
-  const file = e.target.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const d = JSON.parse(reader.result);
-      if (!Array.isArray(d.products) || !Array.isArray(d.orders)) throw Error();
-      save(d); toast('Backup restored!');
-    } catch (err) { alert('Invalid backup file.'); }
-  };
-  reader.readAsText(file);
-}
-function clearAll() {
-  if (!confirm('সব প্রোডাক্ট ও অর্ডার মুছে ফেলবেন?')) return;
-  localStorage.removeItem(KEY);
-  renderAll();
-  toast('All store data cleared.');
-}
 function renderAll() {
-  renderStats(); renderProducts(); renderOrders(); renderCustomers(); renderSettings();
+  const prods = state.products || [], ords = state.orders || [];
+  document.getElementById('sProd').textContent = prods.length;
+  document.getElementById('sStock').textContent = prods.reduce((a, p) => a + Number(p.stock || 0), 0);
+  document.getElementById('sPending').textContent = ords.filter(o => o.status === 'Pending').length;
+  document.getElementById('sOrders').textContent = ords.length;
+  document.getElementById('sSales').textContent = money(ords.filter(o => ['Confirmed', 'Delivered'].includes(o.status)).reduce((a, o) => a + Number(o.price || 0) * Number(o.qty || 0), 0));
+
+  document.getElementById('recentOrders').innerHTML = ords.length ? ords.slice(0, 5).map(o =>
+    `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(o.product)}</b> · ${esc(o.name)} <span class="tag" style="float:right">${esc(o.status)}</span></div>`
+  ).join('') : '<div style="color:var(--muted)">No orders yet.</div>';
+
+  const low = prods.filter(p => Number(p.stock || 0) <= 5);
+  document.getElementById('lowStock').innerHTML = low.length ? low.map(p =>
+    `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(p.name)}</b> <span style="float:right;color:var(--bad);font-weight:800">${p.stock} left</span></div>`
+  ).join('') : '<div style="color:var(--muted)">All stocks healthy.</div>';
+
+  const q = (document.getElementById('searchProd').value || '').toLowerCase();
+  const filtered = prods.filter(p => (p.name + ' ' + p.category).toLowerCase().includes(q));
+  document.getElementById('prodGrid').innerHTML = filtered.length ? filtered.map(p => `
+    <div class="card">
+      <img class="p-thumb" src="${esc(p.image || 'https://placehold.co/100')}" onerror="this.src='https://placehold.co/100'">
+      <div><b>${esc(p.name)}</b> <span class="tag ${p.active === false ? 'bad' : 'ok'}">${p.active === false ? 'Hidden' : 'Live'}</span>
+      <div style="color:var(--muted);font-size:12px">${esc(p.category)} · ${money(p.price)} · Stock: <b>${p.stock}</b></div></div>
+      <div style="clear:both;display:flex;gap:6px;margin-top:12px">
+        <button class="sm gold" data-edit="${esc(p.id)}">Edit</button>
+        <button class="sm danger" data-del="${esc(p.id)}">Delete</button>
+      </div>
+    </div>
+  `).join('') : '<div style="color:var(--muted)">No products.</div>';
+
+  document.getElementById('orderBody').innerHTML = ords.length ? ords.map(o => {
+    const cls = o.status === 'Delivered' ? 'ok' : o.status === 'Cancelled' ? 'bad' : 'warn';
+    return `<tr>
+      <td><b>${esc(o.id)}</b><div style="font-size:11px;color:var(--muted)">${o.created ? new Date(o.created).toLocaleString() : ''}</div></td>
+      <td><b>${esc(o.name)}</b><br>${esc(o.phone)}<br><span style="color:var(--muted)">${esc(o.address)}</span></td>
+      <td>${esc(o.product)}<br>${money(o.price)}</td>
+      <td>${o.qty} pcs · ${esc(o.size || '-')}</td>
+      <td>${esc(o.payment)}</td>
+      <td><span class="tag ${cls}">${esc(o.status)}</span></td>
+      <td style="white-space:nowrap">
+        ${o.status === 'Pending' ? `<button class="sm gold" data-conf="${esc(o.id)}">Confirm</button>` : ''}
+        ${o.status === 'Confirmed' ? `<button class="sm dark" data-deliv="${esc(o.id)}">Delivered</button>` : ''}
+        ${!['Cancelled', 'Delivered'].includes(o.status) ? `<button class="sm danger" data-canc="${esc(o.id)}">Cancel</button>` : ''}
+      </td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted)">No orders.</td></tr>';
+
+  const cmap = {};
+  ords.forEach(o => {
+    const k = o.phone || o.name;
+    if (!cmap[k]) cmap[k] = { name: o.name, phone: o.phone, address: o.address, count: 0, total: 0 };
+    cmap[k].count++; cmap[k].total += Number(o.price || 0) * Number(o.qty || 0);
+  });
+  document.getElementById('custGrid').innerHTML = Object.values(cmap).map(c =>
+    `<div class="card"><b>${esc(c.name)}</b><div>${esc(c.phone)}</div><div style="color:var(--muted);font-size:12px">${esc(c.address)}</div><div style="margin-top:8px">Orders: <b>${c.count}</b> · ${money(c.total)}</div></div>`
+  ).join('') || '<div style="color:var(--muted)">No customers yet.</div>';
+
+  document.getElementById('bkash').value = state.settings.bkash || '';
+  document.getElementById('payInfo').value = state.settings.paymentInfo || '';
 }
 
-// Live sync when customer places an order in another tab
-window.addEventListener('storage', (e) => {
-  if (e.key === KEY) {
-    renderAll();
-    toast('নতুন অর্ডার বা আপডেট এসেছে!');
-  }
-});
+document.querySelector('.tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); };
+['pName', 'pCat', 'pPrice', 'pStock', 'pImage'].forEach(id => document.getElementById(id).addEventListener('input', updatePreview));
+document.getElementById('searchProd').oninput = renderAll;
 
-renderAll();
+const dz = document.getElementById('dropzone'), pf = document.getElementById('pFile');
+dz.ondragover = e => { e.preventDefault(); dz.classList.add('drag'); };
+dz.ondragleave = () => dz.classList.remove('drag');
+dz.ondrop = e => { e.preventDefault(); dz.classList.remove('drag'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); };
+pf.onchange = () => { if (pf.files[0]) handleFile(pf.files[0]); };
+
+function handleFile(file) {
+  pendingFile = file;
+  document.getElementById('uploadStatus').textContent = `Selected: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+  document.getElementById('prevImg').src = URL.createObjectURL(file);
+}
+
+function resetForm() {
+  document.getElementById('prodForm').reset();
+  document.getElementById('editId').value = '';
+  pendingFile = null;
+  document.getElementById('uploadStatus').textContent = 'Auto-compressed · Uploads to Supabase Storage';
+  document.getElementById('formTitle').textContent = 'Add New Product';
+  document.getElementById('prevImg').src = 'https://placehold.co/600x750?text=Live+Preview';
+  updatePreview();
+}
+document.getElementById('resetBtn').onclick = resetForm;
+
+document.getElementById('prodForm').onsubmit = async e => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Uploading...';
+  try {
+    let imageUrl = document.getElementById('pImage').value.trim();
+    if (pendingFile) imageUrl = await uploadProductImage(pendingFile);
+
+    const id = document.getElementById('editId').value || ('P' + Date.now());
+    const sizesArr = parseSizes(document.getElementById('pSizes').value);
+    const row = {
+      id,
+      name: document.getElementById('pName').value.trim(),
+      category: document.getElementById('pCat').value,
+      price: Number(document.getElementById('pPrice').value),
+      stock: Number(document.getElementById('pStock').value),
+      sizes: sizesArr.join(', '),
+      image: imageUrl,
+      description: document.getElementById('pDesc').value.trim(),
+      active: document.getElementById('pActive').checked
+    };
+
+    if (cloudReady && sb) {
+      const { error } = await sb.from('products').upsert(row);
+      if (error) throw error;
+      await loadAll();
+    } else {
+      const idx = state.products.findIndex(x => x.id === id);
+      const localRow = { ...row, sizes: sizesArr };
+      if (idx >= 0) state.products[idx] = localRow; else state.products.unshift(localRow);
+      writeLocal(state);
+    }
+    resetForm(); renderAll(); showTab('inventory');
+    toast('প্রোডাক্ট ও ছবি লাইভ স্টোরে যুক্ত হয়েছে!');
+  } catch (err) { alert('Error: ' + err.message); }
+  finally { btn.disabled = false; btn.textContent = 'Save & Publish'; }
+};
+
+document.getElementById('prodGrid').onclick = async e => {
+  const ed = e.target.dataset.edit, dl = e.target.dataset.del;
+  if (ed) {
+    const p = state.products.find(x => x.id === ed); if (!p) return;
+    showTab('add');
+    document.getElementById('editId').value = p.id;
+    document.getElementById('pName').value = p.name;
+    document.getElementById('pCat').value = p.category;
+    document.getElementById('pPrice').value = p.price;
+    document.getElementById('pStock').value = p.stock;
+    document.getElementById('pSizes').value = parseSizes(p.sizes).join(', ');
+    document.getElementById('pImage').value = p.image || '';
+    document.getElementById('pDesc').value = p.description || '';
+    document.getElementById('pActive').checked = p.active !== false;
+    document.getElementById('formTitle').textContent = 'Edit Product';
+    updatePreview();
+  }
+  if (dl && confirm('Delete this product?')) {
+    if (cloudReady && sb) { await sb.from('products').delete().eq('id', dl); await loadAll(); }
+    else { state.products = state.products.filter(x => x.id !== dl); writeLocal(state); }
+    renderAll(); toast('Deleted.');
+  }
+};
+
+async function confirmOrderAtomic(id) {
+  if (cloudReady && sb) {
+    const { error } = await sb.rpc('confirm_order_atomic', { p_order_id: id });
+    if (error) return alert('Confirm failed: ' + error.message);
+    await loadAll();
+  } else {
+    const o = state.orders.find(x => x.id === id); if (!o) return;
+    const p = state.products.find(x => x.id === (o.product_id || o.productId));
+    if (!p || Number(p.stock) < Number(o.qty)) return alert('স্টক কম আছে!');
+    p.stock = Number(p.stock) - Number(o.qty);
+    o.status = 'Confirmed';
+    writeLocal(state);
+  }
+  renderAll();
+  toast('Order Confirmed (atomic stock deducted)');
+}
+
+async function setOrderStatus(id, status, restockQty = 0) {
+  const o = state.orders.find(x => x.id === id); if (!o) return;
+  const p = state.products.find(x => x.id === (o.product_id || o.productId));
+  const nextStock = (p && restockQty > 0) ? Number(p.stock) + restockQty : null;
+  if (cloudReady && sb) {
+    if (p && nextStock !== null) await sb.from('products').update({ stock: nextStock }).eq('id', p.id);
+    await sb.from('orders').update({ status }).eq('id', id);
+    await loadAll();
+  } else {
+    if (p && nextStock !== null) p.stock = nextStock;
+    o.status = status; writeLocal(state);
+  }
+  renderAll(); toast(`Order ${status}`);
+}
+
+document.getElementById('orderBody').onclick = async e => {
+  const c = e.target.dataset.conf, d = e.target.dataset.deliv, x = e.target.dataset.canc;
+  if (c) { const o = state.orders.find(i => i.id === c); if (o?.status === 'Pending') await confirmOrderAtomic(c); }
+  if (d) await setOrderStatus(d, 'Delivered', 0);
+  if (x && confirm('Cancel order?')) {
+    const o = state.orders.find(i => i.id === x);
+    if (!o || o.status === 'Cancelled') return;
+    await setOrderStatus(x, 'Cancelled', ['Confirmed', 'Delivered'].includes(o.status) ? Number(o.qty) : 0);
+  }
+};
+
+document.getElementById('saveSetBtn').onclick = async () => {
+  const bkash = document.getElementById('bkash').value.trim();
+  const paymentInfo = document.getElementById('payInfo').value.trim();
+  if (cloudReady && sb) { await sb.from('settings').upsert({ id: 1, bkash, payment_info: paymentInfo }); await loadAll(); }
+  else { state.settings = { bkash, paymentInfo }; writeLocal(state); }
+  renderAll(); toast('Settings saved.');
+};
+
+document.getElementById('exportBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+  a.download = 'nahid-fashion-backup.json'; a.click();
+};
+document.getElementById('importFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { state = JSON.parse(r.result); writeLocal(state); renderAll(); toast('Restored.'); } catch { alert('Invalid JSON'); } };
+  r.readAsText(f);
+};
+document.getElementById('clearLocalBtn').onclick = () => { localStorage.removeItem(LOCAL_KEY); state = { products: [], orders: [], settings: {} }; renderAll(); toast('Cleared.'); };
+
+if (sb) {
+  sb.channel('admin-studio')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, async () => { await loadAll(); renderAll(); })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, async () => { await loadAll(); renderAll(); toast('নতুন অর্ডার এসেছে!'); })
+    .subscribe();
+}
+
+(async () => { await loadAll(); renderAll(); })();
 </script>
 </body>
 </html>
